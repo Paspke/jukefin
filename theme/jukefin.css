@@ -1,5 +1,5 @@
 /*!
- * Jukefin 1.0.0 – Jellyfin 12 in the style of a music streaming app
+ * Jukefin 1.0.1 – Jellyfin 12 in the style of a music streaming app
  * MIT License. Built file, please edit theme/src instead.
  * Fonts: Figtree (SIL OFL 1.1), Material Symbols Rounded (Apache 2.0), both as small subsets
  */
@@ -780,7 +780,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropImage { background-size: cover !im
 #itemDetailPage .mainDetailButtons > .btnPlay { width: 56px; height: 56px; margin-inline-end: 16px !important; background: var(--juk-accent); color: var(--juk-on); }
 #itemDetailPage .mainDetailButtons > .btnPlay .detailButton-icon { font-size: 2.125rem; color: inherit; }
 #itemDetailPage .mainDetailButtons .detailButton:is(.playstatebutton-played, .ratingbutton-withrating) .detailButton-icon { color: var(--juk-accent-text) !important; }
-#itemDetailPage .mainDetailButtons .playstatebutton-played .detailButton-icon { width: 26px; height: 26px; font-size: 1.25rem; display: grid; place-items: center; border-radius: 50%; background: var(--juk-accent); color: var(--juk-on) !important; }
+#itemDetailPage .mainDetailButtons .detailButton.playstatebutton-played .detailButton-icon { width: 26px; height: 26px; font-size: 1.25rem; display: grid; place-items: center; border-radius: 50%; background: var(--juk-accent); color: var(--juk-on) !important; }
 @media (hover: hover) {
     #itemDetailPage .mainDetailButtons .detailButton:hover { background: var(--juk-hover); color: var(--juk-text); scale: 1.06; }
     #itemDetailPage .mainDetailButtons > .btnPlay:hover { background: var(--juk-accent-hover); color: var(--juk-on); scale: 1.04; }

@@ -1,4 +1,4 @@
-/* Jukefin 1.0.0 extra: light or dark like the device, as long as Jellyfin's own theme is not set to Light. Built file. Load it after the theme. */
+/* Jukefin 1.0.1 extra: light or dark like the device, as long as Jellyfin's own theme is not set to Light. Built file. Load it after the theme. */
 :root:root:root { color-scheme: light dark; }
 @media (prefers-color-scheme: light) {
 :root:root:root {

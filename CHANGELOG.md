@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Details page: the tick of watched films, series, seasons and episodes is visible again. It was green on green.
+
 ## 1.0.0
 
 First release.
