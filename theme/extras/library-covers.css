@@ -1,4 +1,4 @@
-/* Jukefin 1.1.0 extra: library covers, for jukefin-no-covers.css. Built file. Load it after the theme. */
+/* Jukefin 1.1.1 extra: library covers, for jukefin-no-covers.css. Built file. Load it after the theme. */
 /* ══ 25. LIBRARY COVERS ═══════════════════════════════════════════════════ */
 .card:is([data-type=CollectionFolder], [data-type=UserView]):is([data-collectiontype=movies], [data-collectiontype=tvshows], [data-collectiontype=boxsets], [data-collectiontype=livetv], [data-collectiontype=books], [data-collectiontype=music], [data-collectiontype=musicvideos], [data-collectiontype=playlists]) .cardScalable { container-type: inline-size; }
 .card:is([data-type=CollectionFolder], [data-type=UserView]):is([data-collectiontype=movies], [data-collectiontype=tvshows], [data-collectiontype=boxsets], [data-collectiontype=livetv], [data-collectiontype=books], [data-collectiontype=music], [data-collectiontype=musicvideos], [data-collectiontype=playlists]) .cardImageContainer { background: var(--art) center / cover no-repeat, var(--ground) !important; transition: filter var(--juk-hover-time) var(--juk-ease); }

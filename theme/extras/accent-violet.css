@@ -1,4 +1,4 @@
-/* Jukefin 1.1.0 accent: Violet, dark and light. Built file. Load it after the theme. */
+/* Jukefin 1.1.1 accent: Violet, dark and light. Built file. Load it after the theme. */
 :root:root:root {
     --juk-rgb: 181 155 255;
     --juk-accent: light-dark(#b59bff, #b59bff); --juk-accent-hover: light-dark(#c8b4ff, #c8b4ff); --juk-accent-text: light-dark(#6039c9, #b59bff); --juk-on: light-dark(#000, #000);

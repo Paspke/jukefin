@@ -64,13 +64,13 @@ Choose one of the two versions and paste its line into the custom CSS box.
 **With library covers** (293 KB): your libraries get the covers shown above.
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/jukefin.css");
+@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/jukefin.css");
 ```
 
 **Without library covers** (257 KB): your libraries keep the pictures they have in Jellyfin. Everything else is the same.
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/jukefin-no-covers.css");
+@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/jukefin-no-covers.css");
 ```
 
 - **For everyone on your server:** Dashboard > Branding > Custom CSS code, then save.
@@ -81,7 +81,7 @@ Use only one of the two boxes and remove other themes first, otherwise the old l
 <details>
 <summary>Updates</summary>
 
-The line above stays on version 1.1.0. To update, change the number. Every version is listed in the [changelog](CHANGELOG.md). With `@1` instead of `@v1.1.0` you get all updates up to version 2 automatically, with `@main` always the latest state.
+The line above stays on version 1.1.1. To update, change the number. Every version is listed in the [changelog](CHANGELOG.md). With `@1` instead of `@v1.1.1` you get all updates up to version 2 automatically, with `@main` always the latest state.
 </details>
 
 <details>
@@ -99,24 +99,24 @@ With the [Theme Switcher plugin](https://github.com/Paspke/jellyfin-theme-switch
 1. Open Dashboard > Themes, choose *Add theme* and enter this as the import link:
 
    ```css
-   @import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/jukefin-no-covers.css");
+   @import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/jukefin-no-covers.css");
    ```
 
 2. Under *Extras and preview image*, add the extras you want to offer:
 
    | Name | Import link |
    |---|---|
-   | Library covers | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/library-covers.css");` |
-   | Follow the device: light or dark | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/follow-system.css");` |
-   | Libraries as shortcuts | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/small-libraries.css");` |
-   | Narrow library | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/narrow-library.css");` |
-   | No colour gradients | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/plain-background.css");` |
-   | Accent: Green | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-green.css");` |
-   | Accent: Blue | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-blue.css");` |
-   | Accent: Violet | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-violet.css");` |
-   | Accent: Pink | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-pink.css");` |
-   | Accent: Orange | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-orange.css");` |
-   | Accent: Mono | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-mono.css");` |
+   | Library covers | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/library-covers.css");` |
+   | Follow the device: light or dark | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/follow-system.css");` |
+   | Libraries as shortcuts | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/small-libraries.css");` |
+   | Narrow library | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/narrow-library.css");` |
+   | No colour gradients | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/plain-background.css");` |
+   | Accent: Green | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/accent-green.css");` |
+   | Accent: Blue | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/accent-blue.css");` |
+   | Accent: Violet | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/accent-violet.css");` |
+   | Accent: Pink | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/accent-pink.css");` |
+   | Accent: Orange | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/accent-orange.css");` |
+   | Accent: Mono | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/accent-mono.css");` |
 
    Turn on *On by default* for *Library covers* if everyone should see them.
 
@@ -146,7 +146,7 @@ Every user chooses under Settings > Display > Theme:
 One accent for everyone, including *Pink*, which is only available this way:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-pink.css");
+@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.1/theme/extras/accent-pink.css");
 ```
 
 The other extras work the same way:

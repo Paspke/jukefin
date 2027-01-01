@@ -1,4 +1,4 @@
-/* Jukefin 1.1.0 accent: Mono, dark and light. Built file. Load it after the theme. */
+/* Jukefin 1.1.1 accent: Mono, dark and light. Built file. Load it after the theme. */
 :root:root:root {
     --juk-rgb: 255 255 255;
     --juk-accent: light-dark(#121212, #ffffff); --juk-accent-hover: light-dark(#333333, #e6e6e6); --juk-accent-text: light-dark(#121212, #ffffff); --juk-on: light-dark(#fff, #000);

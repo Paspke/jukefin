@@ -1,5 +1,5 @@
 /*!
- * Jukefin 1.1.0 – Jellyfin 12 in the style of a music streaming app
+ * Jukefin 1.1.1 – Jellyfin 12 in the style of a music streaming app
  * MIT License. Built file, please edit theme/src instead.
  * Fonts: Figtree (SIL OFL 1.1), Material Symbols Rounded (Apache 2.0), both as small subsets
  */
@@ -1110,6 +1110,18 @@ html:not(.layout-tv) body:has(#slides-container) .homeSectionsContainer { margin
 #slides-container .play-button { border-radius: var(--juk-r-button); font-weight: 600; padding-inline: 20px 26px; gap: 4px; transition: transform var(--juk-time) var(--juk-ease), background var(--juk-fast); }
 #slides-container :is(.play-button, .detail-button, .favorite-button)::before { font-family: "Jukefin Icons", "Material Icons"; }
 #slides-container :is(.detail-button, .favorite-button, .arrow) { background: rgb(0 0 0 / 0.5); border: 0; color: #fff; box-shadow: none; transition: transform var(--juk-time) var(--juk-ease), background var(--juk-fast), opacity var(--juk-fast), visibility var(--juk-fast); }
+/* Put the arrows next to Play, Info and Favourite instead of clipping them at the bottom edge (Media Bar sets top/bottom inline) */
+@media (min-width: 768px) {
+    html:not(.layout-tv, .layout-mobile) #slides-container .arrow { width: 40px; height: 40px; box-sizing: border-box; top: auto !important; bottom: calc(var(--slideshow-height, 100vh) - var(--slideshow-content-top, 65vh) + var(--slideshow-dots-reserve, max(2.5vh, 1.75rem)) + 4px) !important; transform: none !important; right: auto !important; }
+    html:not(.layout-tv, .layout-mobile) #slides-container .left-arrow { left: calc(var(--slideshow-gutter) + 239px) !important; }
+    html:not(.layout-tv, .layout-mobile) #slides-container .right-arrow { left: calc(var(--slideshow-gutter) + 287px) !important; }
+    html:not(.layout-tv, .layout-mobile) #slides-container .arrow i { font-size: 1.5rem; }
+}
+@media (min-width: 768px) and (max-width: 1100px) and (orientation: landscape) {
+    html:not(.layout-tv, .layout-mobile) #slides-container .arrow { bottom: calc(var(--slideshow-height, 100vh) - var(--slideshow-content-top, 65vh) + var(--slideshow-dots-reserve, max(2.5vh, 1.75rem))) !important; }
+    html:not(.layout-tv, .layout-mobile) #slides-container .left-arrow { left: calc(var(--slideshow-gutter) + 188px) !important; }
+    html:not(.layout-tv, .layout-mobile) #slides-container .right-arrow { left: calc(var(--slideshow-gutter) + 236px) !important; }
+}
 #slides-container .favorite-button.favorited { color: var(--juk-danger); }
 #slides-container .ss-chrome { opacity: 1; width: 40px; height: 40px; display: grid; place-items: center; top: 84px; border-radius: 50%; color: #fff; text-shadow: none; background: rgb(0 0 0 / 0.5); box-shadow: none; transition: background var(--juk-fast), transform var(--juk-time) var(--juk-ease); }
 #slides-container .ss-chrome.hide, #slides-container .ss-chrome[hidden] { display: none; }

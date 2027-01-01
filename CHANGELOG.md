@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Media Bar: the previous and next arrows now sit beside Play, Info and Favourite instead of being clipped at the bottom right corner.
+
 ## 1.1.0
 
 - Collapsible library: new add-on [`add-ons/jukefin-library.js`](add-ons/jukefin-library.js) (for the JavaScript Injector plugin) adds a button on the heading of *Your Library* to fold it into a narrow strip and open it again, remembering the choice in the browser.

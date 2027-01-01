@@ -1,4 +1,4 @@
-/* Jukefin 1.1.0 accent: Orange, dark and light. Built file. Load it after the theme. */
+/* Jukefin 1.1.1 accent: Orange, dark and light. Built file. Load it after the theme. */
 :root:root:root {
     --juk-rgb: 255 157 66;
     --juk-accent: light-dark(#ff9d42, #ff9d42); --juk-accent-hover: light-dark(#ffb36c, #ffb36c); --juk-accent-text: light-dark(#a04a00, #ff9d42); --juk-on: light-dark(#000, #000);
