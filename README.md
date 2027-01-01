@@ -15,7 +15,7 @@ A theme for the Jellyfin 12 web client that feels like a music app: black frame,
 
 ## Key features
 
-- **Your library, always there.** All libraries stay on the left. On narrow windows the list shrinks to a strip of icons.
+- **Your library, always there.** All libraries stay on the left. On narrow windows the list shrinks to a strip of icons, and with the [add-on](#8-collapsible-library) you can fold it yourself.
 - **Every page takes the colour of its cover.** Films, series, albums and artists get a gradient made from their own picture.
 - **A real player bar.** Cover, controls, progress and volume in one bar at the bottom, like in a music app. Lyrics and queue match.
 - **A phone layout of its own.** Tab bar at the bottom, play button within reach of your thumb, a small card for the song that is playing, and menus from the bottom.
@@ -64,13 +64,13 @@ Choose one of the two versions and paste its line into the custom CSS box.
 **With library covers** (293 KB): your libraries get the covers shown above.
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/jukefin.css");
+@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/jukefin.css");
 ```
 
 **Without library covers** (257 KB): your libraries keep the pictures they have in Jellyfin. Everything else is the same.
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/jukefin-no-covers.css");
+@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/jukefin-no-covers.css");
 ```
 
 - **For everyone on your server:** Dashboard > Branding > Custom CSS code, then save.
@@ -81,7 +81,7 @@ Use only one of the two boxes and remove other themes first, otherwise the old l
 <details>
 <summary>Updates</summary>
 
-The line above stays on version 1.0.1. To update, change the number. Every version is listed in the [changelog](CHANGELOG.md). With `@1` instead of `@v1.0.1` you get all updates up to version 2 automatically, with `@main` always the latest state.
+The line above stays on version 1.1.0. To update, change the number. Every version is listed in the [changelog](CHANGELOG.md). With `@1` instead of `@v1.1.0` you get all updates up to version 2 automatically, with `@main` always the latest state.
 </details>
 
 <details>
@@ -99,23 +99,24 @@ With the [Theme Switcher plugin](https://github.com/Paspke/jellyfin-theme-switch
 1. Open Dashboard > Themes, choose *Add theme* and enter this as the import link:
 
    ```css
-   @import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/jukefin-no-covers.css");
+   @import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/jukefin-no-covers.css");
    ```
 
 2. Under *Extras and preview image*, add the extras you want to offer:
 
    | Name | Import link |
    |---|---|
-   | Library covers | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/extras/library-covers.css");` |
-   | Follow the device: light or dark | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/extras/follow-system.css");` |
-   | Libraries as shortcuts | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/extras/small-libraries.css");` |
-   | No colour gradients | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/extras/plain-background.css");` |
-   | Accent: Green | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/extras/accent-green.css");` |
-   | Accent: Blue | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/extras/accent-blue.css");` |
-   | Accent: Violet | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/extras/accent-violet.css");` |
-   | Accent: Pink | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/extras/accent-pink.css");` |
-   | Accent: Orange | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/extras/accent-orange.css");` |
-   | Accent: Mono | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/extras/accent-mono.css");` |
+   | Library covers | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/library-covers.css");` |
+   | Follow the device: light or dark | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/follow-system.css");` |
+   | Libraries as shortcuts | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/small-libraries.css");` |
+   | Narrow library | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/narrow-library.css");` |
+   | No colour gradients | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/plain-background.css");` |
+   | Accent: Green | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-green.css");` |
+   | Accent: Blue | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-blue.css");` |
+   | Accent: Violet | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-violet.css");` |
+   | Accent: Pink | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-pink.css");` |
+   | Accent: Orange | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-orange.css");` |
+   | Accent: Mono | `@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-mono.css");` |
 
    Turn on *On by default* for *Library covers* if everyone should see them.
 
@@ -145,7 +146,7 @@ Every user chooses under Settings > Display > Theme:
 One accent for everyone, including *Pink*, which is only available this way:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.0.1/theme/extras/accent-pink.css");
+@import url("https://cdn.jsdelivr.net/gh/Paspke/jukefin@v1.1.0/theme/extras/accent-pink.css");
 ```
 
 The other extras work the same way:
@@ -154,6 +155,7 @@ The other extras work the same way:
 |---|---|
 | [`follow-system.css`](theme/extras/follow-system.css) | Light or dark, whatever the device is set to |
 | [`small-libraries.css`](theme/extras/small-libraries.css) | Libraries on the home page as small shortcuts instead of large covers |
+| [`narrow-library.css`](theme/extras/narrow-library.css) | *Your Library* as a narrow strip in large windows too |
 | [`plain-background.css`](theme/extras/plain-background.css) | No colour gradients |
 
 `@import` lines always go to the very top, below the one of the theme.
@@ -216,6 +218,12 @@ CSS cannot change the favicon. Two ways, one is enough:
 ### 7. Themed select menus in Firefox
 
 Chromium browsers show the select menus (audio, subtitles, settings) in the theme's look on their own. Firefox does not allow that in CSS. If you want it there too, add [`add-ons/jukefin-select-menu.js`](add-ons/jukefin-select-menu.js) with the JavaScript Injector plugin.
+
+### 8. Collapsible library
+
+Add [`add-ons/jukefin-library.js`](add-ons/jukefin-library.js) with the JavaScript Injector plugin. A button then appears next to *Your Library* (from 900 px window width) that folds the list into a narrow strip and opens it again. Your choice is remembered in the browser. Without Jukefin, on phones and on TVs the button does not show.
+
+Want it to start narrow on large screens too? Load [`theme/extras/narrow-library.css`](theme/extras/narrow-library.css) as well.
 
 ## Compatibility
 

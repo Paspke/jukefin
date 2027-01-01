@@ -175,9 +175,11 @@ head = f'''/*!
 '''
 # @@FRAME@@: the desktop frame, as soon as Jellyfin shows its links in the bar. Not in the player and not on TVs
 FRAME = ":root:not(.layout-tv):has(.MuiAppBar-root:not(.osdHeader) > .MuiToolbar-root:first-child > .MuiStack-root > :nth-child(2))"
+# @@STRIP@@: "Your Library" as a narrow strip
+STRIP = (root / "tools/strip.css").read_text()
 sources = "\n".join(p.read_text() for p in sorted((root / "theme/src").glob("*.css")))
 light_only = "\n".join(re.findall(r"@@LIGHT:start@@\n(.*?)@@LIGHT:end@@\n", sources, re.S))
-body = re.sub(r"@@LIGHT:(start|end)@@\n", "", sources).replace("@@ACCENTS@@", accents_css()).replace("@@WORDS@@", words_css()).replace("@@FRAME@@", FRAME)
+body = re.sub(r"@@LIGHT:(start|end)@@\n", "", sources).replace("@@ACCENTS@@", accents_css()).replace("@@WORDS@@", words_css()).replace("@@FRAME@@", FRAME).replace("@@STRIP@@", STRIP)
 css = head + body + "\n" + logo_css()
 
 line = lambda text, rule: f"/* Jukefin {VERSION} extra: {text}. Built file. Load it after the theme. */\n{rule}\n"
@@ -187,6 +189,7 @@ files = {
     "extras/follow-system.css": line("light or dark like the device, as long as Jellyfin's own theme is not set to Light",
         ":root:root:root { color-scheme: light dark; }\n@media (prefers-color-scheme: light) {\n" + light_only.replace(':root[data-theme="light"]', ":root:root:root").replace("color-scheme: light;", "", 1) + "}"),
     "extras/small-libraries.css": line("libraries on the home page as a grid of small shortcuts", (root / "tools/small-libraries.css").read_text().replace("@@LIB@@", LIB)),
+    "extras/narrow-library.css": line("Your Library as a narrow strip in large windows too", f'@media (min-width: 1280px) {{\n{FRAME}:not([data-juk-library="large"]) {{\n{STRIP}}}\n}}'),
     "extras/plain-background.css": line("no colour gradients", ":root:root:root { --juk-glow: 0; }"),
     **{f"extras/accent-{name}.css": accent_extra(name) for name in ACCENTS},
 }

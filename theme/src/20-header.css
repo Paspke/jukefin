@@ -115,15 +115,35 @@
 }
 :root[dir="rtl"] .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root > .MuiButton-root.MuiButton-root:has(.MuiButton-startIcon > img).MuiButton-root::before { left: auto; right: 24px; }
 }
-/* Smaller windows: the library as a narrow strip, names below the pictures */
-@media (min-width: 600px) and (max-width: 1279.95px) {
+/* ── Your Library as a narrow strip, names below the pictures ──
+   In smaller windows, or folded in with add-ons/jukefin-library.js, which sets data-juk-library to "small" or "large" */
+@media (min-width: 600px) and (max-width: 899.95px) {
 @@FRAME@@ {
-    --juk-library: 96px;
-    & .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root {
-        &::before { content: "\e04a"; padding: 14px 0 6px; text-align: center; color: var(--juk-dim); font: 1.75rem/1 "Jukefin Icons"; }
-        & > :is(.MuiButton-root, [id^="customTabButton"]):not(:has(.MuiButton-startIcon > img)) { flex-direction: column; justify-content: flex-start; height: auto; gap: 4px; padding: 8px 4px 6px; font-size: 0.6875rem; line-height: 0.875rem; text-align: center; overflow-wrap: anywhere; }
-        & > .MuiButton-root:has(> .MuiButton-endIcon) { flex-direction: column-reverse !important; }
+@@STRIP@@}
+}
+@media (min-width: 900px) and (max-width: 1279.95px) {
+@@FRAME@@:not([data-juk-library="large"]) {
+@@STRIP@@}
+}
+@media (min-width: 1280px) {
+@@FRAME@@[data-juk-library="small"] {
+@@STRIP@@}
+}
+/* The button of the add-on, on the heading of the library */
+.juk-fold { display: none; }
+@media (min-width: 900px) {
+@@FRAME@@ {
+    & .juk-fold {
+        position: fixed; z-index: 1101; top: calc(var(--juk-bar) + var(--juk-safe) + 10px); inset-inline-start: calc(var(--juk-gap) + var(--juk-library) - 48px); width: 40px; height: 40px; box-sizing: border-box; margin: 0; padding: 0; display: grid; place-items: center;
+        border: 0; border-radius: 50%; background: none; color: var(--juk-dim); cursor: pointer; transition: background var(--juk-fast), color var(--juk-fast), scale var(--juk-fast);
+        &::before { content: ""; width: 20px; height: 16px; box-sizing: border-box; border: 2px solid; border-radius: 4px; background: linear-gradient(currentColor, currentColor) 4px 0 / 2px 100% no-repeat; }
+        &:active { scale: 0.95; }
+        &[aria-expanded="false"] { inset-inline-start: calc(var(--juk-gap) + (var(--juk-library) - 40px) / 2); top: calc(var(--juk-bar) + var(--juk-safe) + 6px); }
     }
+    &[dir="rtl"] .juk-fold::before { scale: -1 1; }
+    &:has(.juk-fold) .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root::before { padding-inline-end: 56px; }
+    &:has(.juk-fold[aria-expanded="false"]) .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root::before { padding-inline-end: 0; color: transparent; }
+    @media (hover: hover) { & .juk-fold:hover { background: var(--juk-hover); color: var(--juk-text); } }
 }
 }
 

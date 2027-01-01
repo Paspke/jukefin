@@ -1,4 +1,4 @@
-/* Jukefin 1.0.1 extra: libraries on the home page as a grid of small shortcuts. Built file. Load it after the theme. */
+/* Jukefin 1.1.0 extra: libraries on the home page as a grid of small shortcuts. Built file. Load it after the theme. */
 /* Two rows of wide buttons: the picture on the left, the name beside it */
 .homeSectionsContainer .scrollSlider:has(> .card:is([data-type=CollectionFolder], [data-type=UserView])) { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; width: auto !important; white-space: normal; padding-inline: 12px; }
 .homeSectionsContainer .scrollSlider > .card:is([data-type=CollectionFolder], [data-type=UserView]) {
