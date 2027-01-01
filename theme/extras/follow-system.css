@@ -1,0 +1,10 @@
+/* Jukefin 1.0.0 extra: light or dark like the device, as long as Jellyfin's own theme is not set to Light. Built file. Load it after the theme. */
+:root:root:root { color-scheme: light dark; }
+@media (prefers-color-scheme: light) {
+:root:root:root {
+     --theme-switcher-scheme: light;
+    --juk-shadow: 0 8px 24px rgb(0 0 0 / 0.22); --juk-shadow-small: 0 4px 10px rgb(0 0 0 / 0.22);
+    --jf-palette-text-primaryChannel: 0 0 0; --jf-palette-text-secondaryChannel: 0 0 0; --jf-palette-action-activeChannel: 0 0 0; --jf-palette-action-selectedChannel: 0 0 0; --jf-palette-dividerChannel: 0 0 0;
+    --jf-palette-common-background: #fff; --jf-palette-common-backgroundChannel: 255 255 255; --jf-palette-common-onBackground: #000; --jf-palette-common-onBackgroundChannel: 0 0 0;
+}
+}

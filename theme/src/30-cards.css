@@ -1,0 +1,92 @@
+/* ══ 7. CARDS ═════════════════════════════════════════════════════════════
+   Cover, name, and a surface around both that fades in under the mouse. The play button rises from below */
+.emby-scroller { padding-top: 4px !important; padding-bottom: 8px !important; margin-block: 0 !important; }
+:root[dir="rtl"] main { overflow-x: clip; }   /* Jellyfin's rows widen the page in right-to-left languages and push it out of view */
+.card { position: relative; contain: layout style !important; }
+.card:hover, .card:focus-within { z-index: 3; }
+:root:not(.layout-tv) .cardBox { margin: 0 !important; padding: var(--juk-inset) !important; border-radius: var(--juk-r-card); position: relative; background: transparent; transition: background var(--juk-hover-time) var(--juk-ease); }
+:root:not(.layout-tv) .visualCardBox { margin: 6px !important; padding: 0 !important; }
+.visualCardBox { background: var(--juk-s1); box-shadow: none; overflow: hidden; border: 0; border-radius: var(--juk-r-card); }
+.cardScalable { border-radius: var(--juk-r-card); overflow: hidden; background: var(--juk-s3); box-shadow: none; }
+.cardScalable::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; }
+.cardPadder, .cardContent, .cardImageContainer, .cardOverlayContainer, .blurhash-canvas { border-radius: 0 !important; }
+.cardBox:not(.visualCardBox) .cardPadder { background: var(--juk-s3); }
+.cardImageIcon, .cardPadder .cardImageIcon { color: var(--juk-dim) !important; }
+.defaultCardBackground { background-color: var(--juk-s3); }
+@media (hover: hover) and (pointer: fine) {
+    :root:not(.layout-tv) .card:hover .cardBox:not(.visualCardBox) { background: color-mix(in srgb, var(--juk-text) 9%, transparent); }
+    :root:not(.layout-tv) .card:active .cardBox:not(.visualCardBox) { background: color-mix(in srgb, var(--juk-text) 5%, transparent); transition-duration: 0.1s; }
+}
+/* Keyboard / remote */
+.card:focus { outline: none; }
+.card:focus .cardScalable::after, .card:has(:is(.cardImageContainer, .itemAction):focus-visible) .cardScalable::after { box-shadow: inset 0 0 0 3px var(--juk-text), inset 0 0 0 5px var(--juk-bg); }
+
+/* Names */
+.cardText { position: relative; z-index: 1; text-align: start !important; padding: 0 !important; color: var(--juk-text); font-weight: 500; font-size: 1rem; line-height: 1.5rem; }
+.cardText a { color: inherit !important; text-decoration: none; }
+.cardText-first { padding-top: 8px !important; }
+.cardText-secondary, .cardText-secondary a { color: var(--juk-dim) !important; font-weight: 400; font-size: 0.875rem; line-height: 1.25rem; }
+@media (hover: hover) { .cardText-secondary a:hover { text-decoration: underline; } }
+
+/* Buttons on a cover: always on a picture, so they keep the dark colours in every mode */
+.cardOverlayContainer { color-scheme: dark; background: linear-gradient(180deg, rgb(0 0 0 / 0.55), transparent 42%) !important; transition: opacity 0.4s var(--juk-ease) !important; z-index: 1; }
+.cardOverlayButton { color: #fff !important; border-radius: 50% !important; width: 32px; height: 32px; min-width: 0; padding: 0 !important; margin: 0 !important; display: inline-grid !important; place-items: center; background: none !important; border: 0 !important; transition: background var(--juk-fast), scale var(--juk-fast) !important; }
+.cardOverlayButton .cardOverlayButtonIcon { background: none !important; font-size: 1.25rem !important; width: auto; height: auto; padding: 0 !important; }
+.cardOverlayButton .MuiSvgIcon-root { font-size: 1.25rem; }
+.cardOverlayButton-br { inset: 4px auto auto 4px !important; padding: 0 !important; gap: 0; box-shadow: none; }
+@media (hover: hover) { .cardOverlayButton:not(.cardOverlayFab-primary):hover { background: rgb(255 255 255 / 0.2) !important; } }
+.cardOverlayFab-primary { position: absolute !important; inset: auto 8px 8px auto !important; width: 48px; height: 48px; background: var(--juk-accent) !important; color: var(--juk-on) !important; font-size: 1rem !important; box-shadow: var(--juk-shadow-small) !important; transform: none; }
+.cardOverlayFab-primary .cardOverlayButtonIcon, .cardOverlayFab-primary .MuiSvgIcon-root { font-size: 1.75rem !important; }
+@media (hover: hover) and (pointer: fine) {
+    .card .cardOverlayFab-primary { translate: 0 8px; transition: translate 0.45s var(--juk-ease), background var(--juk-fast), scale var(--juk-fast) !important; }
+    .card:hover .cardOverlayFab-primary { translate: 0; }
+    .card .cardOverlayFab-primary:hover { background: var(--juk-accent-hover) !important; scale: 1.04; }
+}
+.playstatebutton-icon-played, .cardOverlayButton .playstatebutton-icon-played { color: var(--juk-accent-text) !important; }
+.ratingbutton-icon-withrating { color: var(--juk-accent-text) !important; }
+
+/* Watched, count, progress */
+.cardIndicators { top: 8px !important; right: 8px !important; gap: 4px; z-index: 2; }
+.playedIndicator, .countIndicator { background: var(--juk-accent) !important; color: var(--juk-on) !important; min-width: 22px; width: auto; height: 22px; border-radius: 11px !important; font-weight: 700; font-size: 0.75rem; box-sizing: border-box; padding: 0 7px; display: grid; place-items: center; box-shadow: 0 1px 4px rgb(0 0 0 / 0.4); }
+.countIndicator { background: #fff !important; color: #000 !important; }
+.playedIndicator { padding: 0; }
+.playedIndicator .indicatorIcon { font-size: 1rem; }
+svg.indicatorIcon { width: 16px !important; height: 16px !important; flex: none; fill: currentColor; }   /* library view: an SVG instead of a font icon, would collapse to 0 px otherwise */
+.timerIndicator { color: var(--juk-danger) !important; }
+.innerCardFooter { background: none !important; padding: 0 8px 8px !important; z-index: 2; }
+.itemProgressBar { height: 4px !important; background: rgb(160 160 160 / 0.7) !important; overflow: hidden; border-radius: 2px; }
+.itemProgressBarForeground { background: #fff !important; border-radius: 2px; }
+.itemLinearProgress { height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.35) !important; }
+.itemLinearProgress .MuiLinearProgress-bar { background: #fff !important; border-radius: inherit; }
+.MuiLinearProgress-bar { background: var(--juk-accent-text) !important; border-radius: inherit; }
+/* the play button makes room for it */
+.card:has(:is(.itemProgressBar, .itemLinearProgress)) .cardOverlayFab-primary { bottom: 20px !important; }
+
+/* People and artists: round */
+:is(.personCard, .card[data-type="Person"], .card[data-type="MusicArtist"]) {
+    & .cardPadder { padding-bottom: 100% !important; }
+    & .cardScalable { overflow: visible; background: none; border-radius: 50%; }
+    & .cardScalable > :is(.cardPadder, .cardImageContainer, .cardContent, .blurhash-canvas), & .cardContent .cardImageContainer { border-radius: 50% !important; overflow: hidden; }
+    & .cardImageContainer { background-position: center 18%; background-size: cover; }
+    /* The menu button sits beside the name, never on the face */
+    & .cardOverlayContainer { background: none !important; color-scheme: inherit; }
+    & .cardOverlayButton-br { inset: calc(100% + 5px) 0 auto auto !important; }
+    & .cardOverlayButton-br .cardOverlayButton { width: 28px; height: 28px; color: var(--juk-dim) !important; }
+    & .cardOverlayButton-br .cardOverlayButton:hover { color: var(--juk-text) !important; background: var(--juk-hover) !important; }
+    & .cardOverlayButton-br .cardOverlayButton:not([data-action="menu"], [data-isfavorite], :has(.favorite, [data-testid^="Favorite"], [data-testid^="MoreVert"])) { display: none !important; }
+}
+@media (hover: hover) and (pointer: fine) { :is(.personCard, .card[data-type="Person"], .card[data-type="MusicArtist"]):hover .cardText-first { padding-inline-end: 30px !important; } :is(.card[data-type="Person"], .card[data-type="MusicArtist"]):not(.personCard):hover .cardText-first { padding-inline-end: 58px !important; } }
+
+/* Multi-select */
+.itemSelectionPanel { border: 3px solid var(--juk-accent) !important; border-radius: var(--juk-r-card); background: color-mix(in srgb, var(--juk-accent) 22%, transparent); }
+.selectionCommandsPanel { background: var(--juk-menu) !important; color: var(--juk-text); border-radius: var(--juk-r-dialog); margin: 12px; padding: 8px 16px !important; box-shadow: var(--juk-shadow); }
+
+/* A-Z */
+:root:not(.layout-mobile) .alphaPicker-fixed-right ~ .itemsContainer.itemsContainer.itemsContainer { padding-inline-end: 40px !important; }
+.alphaPicker-fixed-right { right: calc(var(--juk-gap) + 4px) !important; }
+.alphaPicker-fixed-right .MuiPaper-root, .alphaPicker-fixed-right > * { background: none !important; box-shadow: none !important; }
+.alphaPicker-fixed-right .MuiToggleButton-root { border: 0 !important; background: none; color: color-mix(in srgb, var(--juk-text) 82%, transparent); font-weight: 700; border-radius: 50% !important; transition: background var(--juk-fast), color var(--juk-fast); }
+.alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected { color: var(--juk-on-solid) !important; background: var(--juk-solid) !important; }
+@media (hover: hover) { .alphaPicker-fixed-right .MuiToggleButton-root:not(.Mui-selected):hover { color: var(--juk-text); background: var(--juk-press); } }
+.alphaPickerButton { border-radius: 50% !important; font-weight: 700; }
+.alphaPickerButton-selected, .alphaPickerButton:hover { color: var(--juk-accent-text) !important; }

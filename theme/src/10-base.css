@@ -1,0 +1,54 @@
+/* ══ 3. BASE ══════════════════════════════════════════════════════════════ */
+html, body, .skinHeader, .emby-button, .emby-input, .emby-select, .emby-textarea, button, input, select, textarea,
+[class*="Mui"]:not(.MuiIcon-root, .material-icons) { font-family: var(--juk-font); }
+html { background: var(--juk-panel); color: var(--juk-text); font-weight: 400; text-rendering: geometricPrecision; }   /* Chromium on Linux rounds the width of every letter otherwise */
+button, input, select, textarea { text-rendering: inherit; }   /* browsers reset this for form elements */
+h1, h2, h3, .sectionTitle { font-weight: 700; letter-spacing: -0.02em; }
+a { color: var(--juk-accent-text); }
+::selection { background: var(--juk-accent); color: var(--juk-on); }
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--juk-text) 30%, transparent) transparent; }
+
+/* Icons: outlined, and filled once something is selected or plays */
+.material-icons { font-family: "Jukefin Icons", "Material Icons" !important; font-variation-settings: "FILL" 0; }
+.material-icons:is(.play_arrow, .pause, .skip_next, .skip_previous, .fast_forward, .fast_rewind, .stop, .star, .ratingbutton-icon-withrating, .movie, .tv, .music_note, .album, .folder, .person, .more_vert),
+:is(.btnPlay, .buttonActive, .navMenuOption-selected, .cardOverlayFab-primary) .material-icons { font-variation-settings: "FILL" 1; }
+
+.backgroundContainer { background: var(--juk-panel) !important; }
+.backgroundContainer.withBackdrop { opacity: 1; background: color-mix(in srgb, var(--juk-panel) 93%, transparent) !important; }
+.backgroundContainer.backgroundContainer-transparent { background: none !important; }
+
+/* Page margins. Cards bring 12 px of their own, so rows start that much earlier */
+:root:not(.layout-tv) .padded-left:not(.MuiToolbar-root) { padding-left: var(--juk-side) !important; }
+:root:not(.layout-tv) .padded-right:not(.MuiToolbar-root) { padding-right: var(--juk-side) !important; }
+:root:not(.layout-tv) :is(.emby-scroller, .itemsContainer.vertical-wrap.padded-left) { padding-inline: calc(var(--juk-side) - var(--juk-inset)) !important; }
+:root:not(.layout-tv) .padded-left .emby-scroller.no-padding { margin-inline: calc(var(--juk-side) * -1) !important; }
+:root { --juk-inset: 12px; }
+
+/* Keyboard focus */
+:is(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--juk-text); outline-offset: 2px; }
+:is(.emby-input, .emby-textarea, .emby-select, .mdl-slider, .MuiInputBase-input):focus-visible { outline: none; }
+
+/* Section titles and the arrows beside them */
+.sectionTitle { color: var(--juk-text); font-size: 1.5rem; line-height: 2rem; }
+.sectionTitleContainer, .sectionTitle-cards { position: relative; z-index: 1; }
+.sectionTitleTextButton { display: inline-flex !important; align-items: center; gap: 2px; color: var(--juk-text); }
+.sectionTitleTextButton .material-icons { color: var(--juk-dim); transition: color var(--juk-fast); }
+@media (hover: hover) {
+    .sectionTitleTextButton:hover { background: none !important; color: var(--juk-text) !important; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .sectionTitleTextButton:hover .material-icons { color: var(--juk-text); }
+}
+.emby-scrollbuttons { gap: 8px; margin-top: 10px; padding-top: 0 !important; align-items: center; }
+.sectionTitleContainer ~ .emby-scrollbuttons { margin-top: 17px; }
+.emby-scrollbuttons-button { width: 32px; height: 32px; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center; background: var(--juk-s2) !important; color: var(--juk-dim) !important; border: 0 !important; border-radius: 50% !important; transition: background var(--juk-fast), color var(--juk-fast); }
+@media (hover: hover) { .emby-scrollbuttons-button:hover:not(:disabled) { background: var(--juk-s3) !important; color: var(--juk-text) !important; } }
+.emby-scrollbuttons-button:disabled { opacity: 0.4; }
+
+/* Loading: bars of an equaliser */
+.mdl-spinner { width: 44px; height: 40px; animation: none !important; }
+.mdl-spinner > * { display: none !important; }
+.mdl-spinner::before { --b: linear-gradient(var(--juk-accent-text), var(--juk-accent-text)) no-repeat; content: ""; position: absolute; inset: 0; background: var(--b) 0 100% / 8px 30%, var(--b) 12px 100% / 8px 30%, var(--b) 24px 100% / 8px 30%, var(--b) 36px 100% / 8px 30%; animation: juk-bars 1.1s ease-in-out infinite; }
+.mdl-spinner:not(.mdlSpinnerActive) { visibility: hidden; }
+@keyframes juk-bars { 0%, 100% { background-size: 8px 30%, 8px 60%, 8px 90%, 8px 45%; } 25% { background-size: 8px 85%, 8px 35%, 8px 55%, 8px 95%; } 50% { background-size: 8px 50%, 8px 95%, 8px 30%, 8px 65%; } 75% { background-size: 8px 95%, 8px 55%, 8px 75%, 8px 25%; } }
+
+.appfooter { background: none; }
+hr, .MuiDivider-root { border-color: var(--juk-line) !important; }

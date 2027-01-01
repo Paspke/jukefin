@@ -1,0 +1,90 @@
+/* ══ 13. MUSIC BAR ════════════════════════════════════════════════════════
+   Across the whole window: what is playing on the left, the controls in the middle with the time below, volume on the right */
+.nowPlayingBar { background: var(--juk-bg) !important; border: 0 !important; box-shadow: none !important; color: var(--juk-text); padding: 0 !important; transition: transform var(--juk-time) var(--juk-ease) !important; }
+.nowPlayingBarTop { border: 0 !important; background: none; }
+.nowPlayingBarInfoContainer { gap: 12px; overflow: hidden; min-width: 0; }
+.nowPlayingImage { width: 56px !important; height: 56px !important; border-radius: var(--juk-r-small); background-size: cover !important; background-position: center !important; background-color: var(--juk-s3); flex: none; margin: 0 !important; }
+.nowPlayingBarText { margin: 0 !important; font-weight: 500; font-size: 0.875rem; line-height: 1.25rem; min-width: 0; }
+.nowPlayingBarText a { color: inherit !important; }
+@media (hover: hover) { .nowPlayingBarText a:hover { text-decoration: underline; } }
+.nowPlayingBarSecondaryText { font-weight: 400; font-size: 0.75rem; color: var(--juk-dim); }
+.nowPlayingBarCurrentTime { font-variant-numeric: tabular-nums; color: var(--juk-dim); font-size: 0.75rem; }
+.nowPlayingBar .mediaButton { width: 36px; height: 36px; padding: 0 !important; margin: 0 !important; display: inline-grid; place-items: center; font-size: 1rem; color: var(--juk-dim); }
+.nowPlayingBar .mediaButton.hide { display: none; }
+.nowPlayingBar .mediaButton .material-icons { font-size: 1.375rem; }
+@media (hover: hover) { .nowPlayingBar .mediaButton:hover:not(:disabled) { color: var(--juk-text); } }
+.nowPlayingBar .playPauseButton { background: var(--juk-solid) !important; color: var(--juk-on-solid) !important; }
+@media (hover: hover) { .nowPlayingBar .playPauseButton:hover:not(:disabled) { color: var(--juk-on-solid); scale: 1.06; } }
+.nowPlayingBar .buttonActive { background: none; color: var(--juk-accent-text) !important; }
+.nowPlayingBar .buttonActive::after { content: ""; position: absolute; bottom: 2px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
+.nowPlayingBar .mediaButton { position: relative; }
+
+:root:not(.layout-mobile) {
+    & .nowPlayingBar { left: 0 !important; right: 0; width: auto !important; height: 80px; }
+    & .nowPlayingBarTop { display: grid !important; grid-template: 44px 20px / minmax(0, 30%) minmax(0, 40%) minmax(0, 30%); align-content: center; height: 80px !important; box-sizing: border-box; padding: 0 16px !important; position: relative; }
+    & .nowPlayingBarInfoContainer { grid-area: 1 / 1 / 3 / 2; align-self: center; justify-self: stretch; width: auto; max-width: none; margin: 0; }
+    & .nowPlayingBarCenter { position: static !important; justify-self: stretch; width: auto; grid-area: 1 / 2; display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; }
+    & .nowPlayingBarRight { grid-area: 1 / 3 / 3 / 4; align-self: center; justify-self: end; display: flex; align-items: center; gap: 0; margin: 0; }
+    & .nowPlayingBarPositionContainer { grid-area: 2 / 2; position: relative !important; inset: auto !important; width: auto !important; height: 20px; align-self: center; margin-inline-start: 104px !important; }
+    & .nowPlayingBarCurrentTime { position: absolute; inset-inline-start: calc(30% + 16px * 0.4); bottom: 8px; width: 92px; height: 20px; line-height: 20px; margin: 0; text-align: end; white-space: nowrap; }
+}
+@media (max-width: 1000px) {
+    :root:not(.layout-mobile) .nowPlayingBarTop { grid-template-columns: minmax(0, 26%) minmax(0, 1fr) auto; column-gap: 8px; }
+    :root:not(.layout-mobile) .nowPlayingBarPositionContainer { margin-inline-start: 0 !important; }
+    :root:not(.layout-mobile) .nowPlayingBarCurrentTime { position: static; width: auto; }
+    :root:not(.layout-mobile) .nowPlayingBarVolumeSliderContainer { width: 5em !important; }
+}
+
+/* ══ 14. QUEUE AND LYRICS ═════════════════════════════════════════════════ */
+#nowPlayingPage { --juk-wash: color-mix(in srgb, var(--juk-tint) calc(var(--juk-glow) * 36%), var(--juk-panel)); background: linear-gradient(var(--juk-wash), transparent 420px) no-repeat; }
+.nowPlayingInfoContainer { border: 0; background: none; padding: 24px var(--juk-side) !important; margin: 0 !important; box-sizing: border-box; width: auto !important; }
+.nowPlayingPageImage, .nowPlayingPageImageContainer img { border-radius: var(--juk-r-card) !important; }
+.nowPlayingPageImageContainer .cardScalable, .nowPlayingPageImageContainerNoAlbum { border-radius: var(--juk-r-card); overflow: hidden; box-shadow: 0 8px 40px rgb(0 0 0 / 0.45); background: var(--juk-s3); }
+.nowPlayingPageTitle, .nowPlayingSongName { font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.15; font-weight: 800 !important; letter-spacing: -0.035em; }
+.nowPlayingAlbum, .nowPlayingArtist { color: var(--juk-dim); } .nowPlayingInfoContainerMedia .button-link { color: inherit !important; }
+.nowPlayingInfoButtons .btnPlayPause { flex: none; width: 64px; height: 64px; padding: 0 !important; margin: 0 12px !important; display: inline-grid; place-items: center; background: var(--juk-solid) !important; color: var(--juk-on-solid) !important; border-radius: 50%; }
+.nowPlayingInfoButtons .btnPlayPause .material-icons { font-size: 2.25rem; font-variation-settings: "FILL" 1; }
+.nowPlayingInfoButtons .pause_circle_filled::before { content: "\e034" !important; } .nowPlayingInfoButtons .play_circle_filled::before { content: "\e037" !important; }
+.nowPlayingPlaylist, .playlistSection { background: none !important; }
+.playlistSectionButton { background: none !important; }
+.playlist .listItem:has(.playlistIndexIndicatorImage) .listItemBodyText:first-child { color: var(--juk-accent-text); }
+.listItem .playlistIndexIndicatorImage.playlistIndexIndicatorImage { background: var(--juk-accent-text) !important; border-radius: 0 !important; -webkit-mask: url(assets/img/equalizer.gif) center no-repeat; mask: url(assets/img/equalizer.gif) center no-repeat; }
+.listItem .playlistIndexIndicatorImage.playlistIndexIndicatorPausedImage { -webkit-mask-image: url(assets/img/equalizer-paused.png); mask-image: url(assets/img/equalizer-paused.png); }
+
+/* Lyrics: large type on a coloured surface */
+.lyricPage { --ground: color-mix(in srgb, var(--juk-accent) 42%, #0c1410); color-scheme: dark; background: var(--ground); min-height: calc(100vh - var(--juk-bar) - var(--juk-foot)); box-sizing: border-box; }
+.lyricsLine { text-align: start; font-weight: 800; letter-spacing: -0.025em; font-size: clamp(1.5rem, 2.9vw, 2.5rem); line-height: 1.25; min-height: 0; margin: 0.3em 0; padding: 0.05em clamp(16px, 7vw, 110px); color: #fff; transition: color 0.4s; }
+.pastLyric { opacity: 1; color: color-mix(in srgb, #fff 76%, var(--ground)); } .futureLyric { opacity: 1; color: color-mix(in srgb, #fff 62%, var(--ground)); }
+@media (hover: hover) { .dynamicLyric:hover { opacity: 1; color: #fff; } }
+
+/* ══ 15. VIDEO PLAYER ═════════════════════════════════════════════════════
+   Everything on top of video keeps the dark colours, in the light theme too */
+.osdHeader, .videoOsdBottom, .upNextContainer, .upNextDialog, .iconOsd, .skip-button-container, .subtitleSync { color-scheme: dark; }
+.osdHeader { background: linear-gradient(180deg, rgb(0 0 0 / 0.7), transparent) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding-top: 12px; left: 0 !important; animation: none !important; }
+.osdHeader .MuiIconButton-root { width: 48px; height: 48px; color: #fff; }
+.osdHeader .MuiTypography-root { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: #fff; margin-left: 8px; }
+.videoOsdBottom { background: linear-gradient(0deg, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.6) 45%, transparent) !important; padding: 100px 32px 20px !important; color: #fff; }
+.videoOsdBottom .osdControls { padding: 0 !important; background: none; }
+.videoOsdBottom :is(.osdPositionText, .osdDurationText, .osdTimeText) { font-variant-numeric: tabular-nums; font-weight: 400; font-size: 0.8125rem; color: #d0d0d0; }
+.videoOsdBottom .osdMainTextContainer:not(:empty) { padding: 0 4px 6px; }
+.videoOsdBottom .buttons { padding: 10px 0 0 !important; gap: 4px; align-items: center; }
+.videoOsdBottom .paper-icon-button-light { width: 44px; height: 44px; padding: 0 !important; margin: 0 !important; display: inline-grid; place-items: center; color: #c9c9c9; }
+.videoOsdBottom .paper-icon-button-light.hide { display: none; }
+.videoOsdBottom .paper-icon-button-light .material-icons { font-size: 1.75rem; }
+@media (hover: hover) { .videoOsdBottom .paper-icon-button-light:hover:not(:disabled) { color: #fff; } }
+.videoOsdBottom .btnPause { width: 56px !important; height: 56px !important; margin: 0 8px !important; background: #fff !important; color: #000 !important; border-radius: 50%; }
+.videoOsdBottom .btnPause:hover:not(:disabled) { color: #000 !important; scale: 1.05; }
+.videoOsdBottom .btnPause .material-icons { font-size: 2.125rem; }
+.osdVolumeSliderContainer { width: 8.5em !important; }
+.sliderMarker { background: var(--juk-menu) !important; border-radius: 0; width: 2px !important; z-index: 1; }
+.osdPoster img { border-radius: var(--juk-r-card); }
+.upNextContainer, .upNextDialog { background: var(--juk-menu) !important; border: 0; border-radius: var(--juk-r-dialog) !important; padding: 20px !important; color: var(--juk-text); right: 32px !important; bottom: 32px !important; box-shadow: var(--juk-shadow); }
+.upNextDialog-poster-img, .upNextDialog-poster img { border-radius: var(--juk-r-small); }
+.upNextDialog-countdownText { color: var(--juk-accent-text) !important; font-weight: 700; }
+.skip-button, .skip-button-container .skip-button { border-radius: var(--juk-r-button) !important; background: #fff !important; color: #000 !important; font-weight: 700 !important; min-height: 48px; padding: 0 2em !important; border: 0 !important; box-shadow: var(--juk-shadow-small) !important; transition: scale var(--juk-fast) !important; }
+.skip-button:hover { scale: 1.04; }
+.syncPlayIconCircle { border-radius: 50%; }
+.subtitleSync .subtitleSyncContainer { border-radius: var(--juk-r-card); background: var(--juk-menu); }
+/* Volume / brightness */
+.iconOsd { background: var(--juk-menu); color: var(--juk-text); border-radius: var(--juk-r-card); box-shadow: var(--juk-shadow); top: 84px; right: 32px; }
+.iconOsdProgressOuter { background: var(--juk-s4); border-radius: 99px; height: 4px; overflow: hidden; } .iconOsdProgressInner { background: #fff; border-radius: 99px; }

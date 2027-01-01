@@ -1,0 +1,159 @@
+/* ══ 4. TOP BAR ═══════════════════════════════════════════════════════════ */
+.MuiAppBar-root.MuiPaper-root { background: var(--juk-panel); box-shadow: none !important; backdrop-filter: none !important; border: 0 !important; padding: var(--juk-safe) 0 0 !important; display: flex; flex-direction: column; }
+.MuiAppBar-root > .MuiToolbar-root { width: 100%; min-height: var(--juk-bar); height: var(--juk-bar); box-sizing: border-box; padding: 0 var(--juk-side) !important; gap: 8px; background: none; }
+.MuiAppBar-root:not(:has(> .MuiToolbar-root)) { padding: 0 !important; background: none !important; }
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root { flex: 0 0 auto; margin: 0; display: flex; align-items: center; gap: 4px; }
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:not(.MuiBox-root ~ .MuiBox-root) { margin-inline-start: auto; }
+/* The spacer below the bar */
+.MuiAppBar-root + div[aria-hidden="true"] { height: calc(var(--juk-bar) + var(--juk-safe)) !important; min-height: 0 !important; overflow: hidden; }
+.MuiAppBar-root:has(> .MuiToolbar-root:nth-child(2)) + div[aria-hidden="true"] { height: calc(var(--juk-bar) + var(--juk-tools, 72px) + var(--juk-safe)) !important; }
+.MuiAppBar-root:not(:has(> .MuiToolbar-root)) + div[aria-hidden="true"] { height: 0 !important; }
+
+.MuiIconButton-root { border-radius: 50%; color: var(--juk-dim); transition: background var(--juk-fast), color var(--juk-fast), scale var(--juk-fast); }
+.MuiAppBar-root .MuiIconButton-root { width: 40px; height: 40px; padding: 0; margin: 0; }
+@media (hover: hover) { .MuiIconButton-root:hover { background: none; color: var(--juk-text); } .MuiAppBar-root .MuiIconButton-root:hover { background: var(--juk-hover); } }
+.MuiIconButton-root:active { color: var(--juk-text); scale: 0.95; }
+.MuiAvatar-root { background: var(--juk-s3); color: var(--juk-text); }
+/* the account: a picture in a dark ring */
+.MuiAppBar-root .MuiIconButton-root:has(> .MuiAvatar-root) { width: 48px; height: 48px; background: var(--juk-s2); }
+.MuiAppBar-root .MuiIconButton-root > .MuiAvatar-root { width: 32px; height: 32px; }
+@media (hover: hover) { .MuiAppBar-root .MuiIconButton-root:has(> .MuiAvatar-root):hover { background: var(--juk-s3); scale: 1.04; } }
+.MuiBadge-dot, .MuiBadge-standard { background: var(--juk-accent); color: var(--juk-on); }
+.MuiAppBar-root .MuiButton-text { border-radius: var(--juk-r-button); color: var(--juk-dim); font-weight: 700; font-size: 0.875rem; text-transform: none; letter-spacing: 0; margin: 0; white-space: nowrap; transition: background var(--juk-fast), color var(--juk-fast); }
+
+/* Second row in libraries: the round play button, shuffle, the title, the tools */
+.MuiAppBar-root > .MuiToolbar-root:nth-child(2) { align-items: center; height: var(--juk-tools, 72px); min-height: 0; }
+.MuiAppBar-root > .MuiToolbar-root:nth-child(2) > .MuiButton-text:first-child, .MuiAppBar-root > .MuiToolbar-root:nth-child(2) > .MuiStack-root > .MuiButton-text:first-child { margin-inline-start: -8px; padding: 4px 8px; color: var(--juk-text); }
+.MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiTypography-root { font-size: 2rem; line-height: 2.5rem; font-weight: 800; letter-spacing: -0.04em; }
+@media (hover: hover) { .MuiAppBar-root .MuiButton-text:hover { background: var(--juk-hover); color: var(--juk-text); } }
+.MuiChip-root { border-radius: var(--juk-r-button); background: var(--juk-hover); color: var(--juk-text); font-weight: 500; }
+.MuiAppBar-root .MuiChip-root { height: 24px; background: var(--juk-hover); color: var(--juk-text); font-weight: 700; }
+.MuiButtonGroup-root { box-shadow: none; gap: 4px; }
+.MuiAppBar-root .MuiButtonGroup-root .MuiButton-root { height: 40px; min-width: 40px; padding: 0 8px; border: 0 !important; margin: 0 !important; border-radius: var(--juk-r-button) !important; box-shadow: none !important; transition: background var(--juk-fast), color var(--juk-fast), scale var(--juk-fast); }
+.MuiAppBar-root .MuiButtonGroup-text .MuiButton-root { background: none; color: var(--juk-dim); }
+.MuiAppBar-root .MuiButtonGroup-contained .MuiButton-root { background: none !important; color: var(--juk-dim) !important; order: 1; }
+.MuiAppBar-root .MuiButtonGroup-contained .MuiButton-root:first-child { order: 0; width: 48px; height: 48px; min-width: 0; padding: 0; font-size: 0; border-radius: 50% !important; background: var(--juk-accent) !important; color: var(--juk-on) !important; }
+.MuiAppBar-root .MuiButtonGroup-contained .MuiButton-startIcon { margin: 0; }
+.MuiAppBar-root .MuiButtonGroup-contained .MuiButton-root:first-child .MuiSvgIcon-root { font-size: 1.75rem; }
+.MuiAppBar-root .MuiButtonGroup-root .MuiButton-root.Mui-disabled { color: color-mix(in srgb, var(--juk-text) 30%, transparent) !important; }
+@media (hover: hover) {
+    .MuiAppBar-root .MuiButtonGroup-root .MuiButton-root:hover { background: var(--juk-hover); color: var(--juk-text) !important; }
+    .MuiAppBar-root .MuiButtonGroup-contained .MuiButton-root:first-child:hover { background: var(--juk-accent-hover) !important; color: var(--juk-on) !important; scale: 1.04; }
+}
+
+/* ══ 5. THE FRAME ═════════════════════════════════════════════════════════
+   Black window, the page and "Your Library" as surfaces with round corners. Home and search in the middle of the bar.
+   The links are Jellyfin's own from the bar */
+@media (min-width: 600px) {
+@@FRAME@@ {
+    --juk-rail: calc(var(--juk-library) + var(--juk-gap));
+    &:has(.nowPlayingBar:not(.hide, .nowPlayingBar-hidden)) { --juk-foot: 80px; }
+    --juk-left: calc(var(--juk-rail) + var(--juk-gap)); --juk-right: var(--juk-gap);
+    &[dir="rtl"] { --juk-left: var(--juk-gap); --juk-right: calc(var(--juk-rail) + var(--juk-gap)); }
+    background: var(--juk-bg);
+
+    & .backgroundContainer, & .backdropContainer { inset: calc(var(--juk-bar) + var(--juk-safe)) var(--juk-right) var(--juk-foot) var(--juk-left) !important; width: auto !important; height: auto !important; border-radius: var(--juk-r-panel); overflow: hidden; }
+    & .MuiAppBar-root ~ main { margin-inline: calc(var(--juk-rail) + var(--juk-gap)) var(--juk-gap); width: auto !important; max-width: none; flex: 1 1 0; min-width: 0; padding-bottom: var(--juk-foot); }
+
+    & .MuiAppBar-root { background: var(--juk-bg); left: 0 !important; right: 0 !important; width: auto !important; }
+    /* Keeps the corners round while the page scrolls below */
+    & .MuiAppBar-root::after { content: ""; position: fixed; z-index: -1; inset: calc(var(--juk-bar) + var(--juk-safe)) var(--juk-right) var(--juk-foot) var(--juk-left); border-radius: var(--juk-r-panel); box-shadow: 0 0 0 24px var(--juk-bg); pointer-events: none; }
+    & .MuiAppBar-root > .MuiToolbar-root:first-child { padding: 0 12px 0 20px !important; }
+
+    /* Tools of a library: glued to the top edge of the page */
+    & .MuiAppBar-root > .MuiToolbar-root:nth-child(2) { width: auto; margin-inline: calc(var(--juk-rail) + var(--juk-gap)) var(--juk-gap); border-radius: var(--juk-r-panel) var(--juk-r-panel) 0 0; background: var(--juk-wash); }
+
+    /* ── Your Library ── */
+    & .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root {
+        position: fixed; z-index: 1; inset-block: calc(var(--juk-bar) + var(--juk-safe)) var(--juk-foot); inset-inline-start: var(--juk-gap); width: var(--juk-library); box-sizing: border-box; margin: 0; padding: 0 8px 8px;
+        display: flex; flex-direction: column; align-items: stretch; gap: 0; background: var(--juk-panel); border-radius: var(--juk-r-panel); overflow: hidden auto; scrollbar-width: none; transition: bottom var(--juk-time) var(--juk-ease);
+        &::before { content: var(--juk-w-library, ""); position: sticky; top: 0; z-index: 2; flex: none; margin: 0 -8px; padding: 18px 16px 12px; background: var(--juk-panel); color: var(--juk-text); font: 700 1rem/1.5rem var(--juk-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        & > :is(.MuiButton-root, [id^="customTabButton"]) {
+            --tile: var(--juk-s3);
+            display: flex; justify-content: flex-start; align-items: center; gap: 12px; flex: none; height: 64px; min-width: 0; padding: 8px; margin: 0; box-sizing: border-box; border-radius: 6px; background: none; color: var(--juk-text); font-size: 1rem; font-weight: 500; line-height: 1.25rem; text-align: start; overflow: hidden; text-overflow: ellipsis; transition: background var(--juk-fast);
+        }
+        & > .MuiButton-root .MuiTouchRipple-root { display: none; }
+        & > .MuiButton-root .MuiButton-icon { width: 48px; height: 48px; flex: none; margin: 0; display: grid; place-items: center; border-radius: var(--juk-r-small); background: var(--tile); }
+        & > .MuiButton-root .MuiSvgIcon-root { font-size: 1.5rem; }
+        & > .MuiButton-root:has(> .MuiButton-endIcon) { flex-direction: row-reverse; justify-content: flex-end; & .MuiButton-icon { color: var(--juk-text); } }   /* "More" */
+        & > [href*="#/home?tab=1"] { --tile: linear-gradient(135deg, #3f1fd1, #7f6be8 55%, #9fdcc4); }
+        & > [href*="#/movies"] { --tile: #1f3a78; }
+        & > [href*="#/tv"] { --tile: #7a2bd6; }
+        & > [href*="#/music"] { --tile: #0d7a3a; }
+        & > [href*="#/books"] { --tile: #8a5433; }
+        & > [href*="#/boxsets"] { --tile: #0a6a5c; }
+        & > [href*="#/livetv"] { --tile: #c93a12; }
+        & > [href*="#/musicvideos"] { --tile: #c4157f; }
+        & > [href*="#/playlists"], & > [href*="collectionType=playlists"] { --tile: #2b6a8c; }
+        & > :is([href*="#/home?tab=1"], [href*="#/movies"], [href*="#/tv"], [href*="#/music"], [href*="#/books"], [href*="#/boxsets"], [href*="#/livetv"], [href*="#/playlists"], [href*="collectionType=playlists"]) .MuiButton-icon { color: #fff; }
+        & > :is(.MuiButton-textPrimary, [aria-current="page"]) { background: var(--juk-s3); }
+    }
+    &:has(#indexPage:not(.hide) .favoritesTab.is-active) .MuiAppBar-root .MuiStack-root > [href*="#/home?tab=1"] { background: var(--juk-s3); }
+
+    /* ── Logo on the left, Home and search in the middle ── */
+    --juk-search: clamp(190px, 30vw, 474px);
+    & .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root > .MuiButton-root.MuiButton-root:has(.MuiButton-startIcon > img) {
+        position: fixed; z-index: 1; top: calc((var(--juk-bar) - 48px) / 2 + var(--juk-safe)); left: calc(50% - var(--juk-search) / 2 - 28px); width: 48px; height: 48px; padding: 0; justify-content: center; gap: 0; font-size: 0; border-radius: 50%; background: var(--juk-s2); overflow: visible;
+        & .MuiButton-startIcon { width: 48px; height: 48px; background: none; color: var(--juk-dim); transition: color var(--juk-fast); }
+        & .MuiButton-startIcon > img { display: none; }
+        & .MuiButton-startIcon::before { content: "\e88a"; font: 1.75rem/1 "Jukefin Icons"; }
+        &::before { content: ""; position: fixed; top: calc((var(--juk-bar) - var(--juk-logo-size)) / 2 + var(--juk-safe)); left: 24px; height: var(--juk-logo-size); aspect-ratio: var(--juk-logo-ratio); background: var(--juk-logo-paint) center / contain no-repeat; -webkit-mask: var(--juk-logo-mask) center / contain no-repeat; mask: var(--juk-logo-mask) center / contain no-repeat; }
+    }
+    &:has(#indexPage:not(.hide) .homeTab.is-active) .MuiAppBar-root .MuiStack-root .MuiButton-startIcon:has(> img) { color: var(--juk-text); &::before { font-variation-settings: "FILL" 1; } }
+    & .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root > .MuiIconButton-root[href*="#/search"] {
+        position: fixed; top: calc((var(--juk-bar) - 48px) / 2 + var(--juk-safe)); left: calc(50% - var(--juk-search) / 2 + 28px); width: var(--juk-search); height: 48px; box-sizing: border-box; padding: 0 16px 0 12px; justify-content: flex-start; gap: 10px; border-radius: 24px; background: var(--juk-s2); color: var(--juk-dim); box-shadow: inset 0 0 0 1px transparent; transition: background var(--juk-fast), color var(--juk-fast), box-shadow var(--juk-fast);
+        & .MuiSvgIcon-root { font-size: 1.75rem; }
+        &::after { content: attr(aria-label); font: 400 1rem/1.5rem var(--juk-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        &:active { scale: 1; }
+    }
+    @media (hover: hover) {
+        & .MuiAppBar-root > .MuiToolbar-root > .MuiStack-root > :is(.MuiButton-root, [id^="customTabButton"]):not([aria-current="page"], .MuiButton-textPrimary):hover { background: var(--juk-s2); color: var(--juk-text); }
+        & .MuiAppBar-root .MuiStack-root > :is(.MuiButton-textPrimary, [aria-current="page"]):hover { background: var(--juk-s4); }
+        & .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root > .MuiButton-root.MuiButton-root:has(.MuiButton-startIcon > img):hover { background: var(--juk-s3); & .MuiButton-startIcon { color: var(--juk-text); } }
+        & .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root > .MuiIconButton-root[href*="#/search"]:hover { background: var(--juk-s3); color: var(--juk-text); box-shadow: inset 0 0 0 1px var(--juk-line); }
+    }
+}
+:root[dir="rtl"] .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root > .MuiButton-root.MuiButton-root:has(.MuiButton-startIcon > img).MuiButton-root::before { left: auto; right: 24px; }
+}
+/* Smaller windows: the library as a narrow strip, names below the pictures */
+@media (min-width: 600px) and (max-width: 1279.95px) {
+@@FRAME@@ {
+    --juk-library: 96px;
+    & .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root {
+        &::before { content: "\e04a"; padding: 14px 0 6px; text-align: center; color: var(--juk-dim); font: 1.75rem/1 "Jukefin Icons"; }
+        & > :is(.MuiButton-root, [id^="customTabButton"]):not(:has(.MuiButton-startIcon > img)) { flex-direction: column; justify-content: flex-start; height: auto; gap: 4px; padding: 8px 4px 6px; font-size: 0.6875rem; line-height: 0.875rem; text-align: center; overflow-wrap: anywhere; }
+        & > .MuiButton-root:has(> .MuiButton-endIcon) { flex-direction: column-reverse !important; }
+    }
+}
+}
+
+/* Colour at the top of the pages */
+:is(#indexPage, #searchPage, #moviesPage, #tvshowsPage, #musicPage, #booksPage, .libraryPage:not(#videoOsdPage, .itemDetailPage, .userPreferencesPage, .nowPlayingPage)) { background: linear-gradient(var(--juk-wash), transparent 320px) no-repeat; }
+#indexPage { padding-top: 20px !important; }
+:root:has(#moviesPage:not(.hide)) { --juk-tint: #3c66d6; }
+:root:has(#tvshowsPage:not(.hide)) { --juk-tint: #8d3df2; }
+:root:has(#booksPage:not(.hide)) { --juk-tint: #b9703f; }
+:root:has(#liveTvPage:not(.hide)) { --juk-tint: #e0552c; }
+:root:has(#searchPage:not(.hide)) { --juk-wash: var(--juk-panel); }
+
+/* ══ 6. CLASSIC HEADER, TABS, DRAWER ══════════════════════════════════════ */
+.skinHeader:not(.osdHeader) { background: var(--juk-panel) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; color: var(--juk-text); border: 0; }
+.headerTop { padding: 10px var(--juk-side) 6px !important; }
+.headerLeft .pageTitleWithDefaultLogo { display: block; flex-shrink: 0; width: auto; height: 2em; aspect-ratio: var(--juk-logo-ratio); background: var(--juk-logo-paint) center / contain no-repeat !important; -webkit-mask: var(--juk-logo-mask) center / contain no-repeat; mask: var(--juk-logo-mask) center / contain no-repeat; }
+/* Tabs: chips, the open one in white */
+.emby-tabs-slider { display: inline-flex; gap: 8px; }
+.emby-tab-button { position: relative; border: 0 !important; border-radius: var(--juk-r-button) !important; min-height: 32px; padding: 0 12px !important; margin: 0 !important; display: inline-flex; align-items: center; font-weight: 400 !important; font-size: 0.875rem; color: var(--juk-text) !important; background: var(--juk-hover); transition: color var(--juk-fast), background var(--juk-fast) !important; }
+.emby-tab-button::before, .emby-tab-button::after { display: none !important; }
+.emby-tab-button-active { background: var(--juk-solid) !important; color: var(--juk-on-solid) !important; }
+@media (hover: hover) { .emby-tab-button:not(.emby-tab-button-active):hover { background: var(--juk-press) !important; } }
+
+/* Drawer */
+.MuiDrawer-paper .MuiListItemIcon-root > img { object-position: -99px; background: var(--juk-mark-paint) center / contain no-repeat; -webkit-mask: var(--juk-mark-mask) center / contain no-repeat; mask: var(--juk-mark-mask) center / contain no-repeat; }
+.MuiDrawer-paper, .mainDrawer { background: var(--juk-panel) !important; border: 0 !important; box-shadow: var(--juk-shadow); }
+.MuiDrawer-paper { width: min(360px, 88vw); padding: 12px 8px; box-sizing: border-box; }
+.MuiListItemButton-root, .navMenuOption { border-radius: 6px !important; margin: 0 !important; width: auto !important; min-height: 56px; padding: 0 16px 0 8px !important; font-weight: 500; color: var(--juk-text); transition: background var(--juk-fast); }
+.MuiListItemButton-root .MuiTypography-root { font-weight: 500; font-size: 1rem; }
+.MuiListItemIcon-root { min-width: 48px; color: var(--juk-dim); }
+.MuiListItemButton-root.Mui-selected, .navMenuOption-selected { background: var(--juk-s3) !important; }
+@media (hover: hover) { .MuiListItemButton-root:not(.Mui-selected):hover, .navMenuOption:not(.navMenuOption-selected):hover { background: var(--juk-s2) !important; } }
+.MuiListSubheader-root, .sidebarHeader { background: none !important; color: var(--juk-text); font-weight: 700; font-size: 1rem; }

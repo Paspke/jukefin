@@ -1,0 +1,149 @@
+/* ══ 1. SETTINGS ══════════════════════════════════════════════════════════ */
+:root {
+    /* Corners */
+    --juk-r-card: 8px;           /* posters and covers */
+    --juk-r-panel: 8px;          /* the large surfaces */
+    --juk-r-small: 4px;          /* list pictures, rows, menu entries */
+    --juk-r-dialog: 12px;        /* windows */
+    --juk-r-button: 999px;       /* buttons and chips */
+    /* Layout */
+    --juk-gap: 8px;              /* black gap between the surfaces */
+    --juk-side: 24px;            /* page margin */
+    --juk-bar: 64px;             /* height of the top bar */
+    --juk-library: 280px;        /* width of "Your Library" */
+    --juk-logo-size: 28px;       /* height of the logo */
+    /* Motion */
+    --juk-ease: cubic-bezier(0.3, 0, 0.2, 1);
+    --juk-fast: 0.2s;            /* buttons, rows */
+    --juk-time: 0.35s;           /* menus, windows */
+    --juk-hover-time: 0.7s;      /* cards, in and out */
+    /* Strength of the colour gradients, 0 = none, 1 = full */
+    --juk-glow: 1;
+    --juk-font: "Jukefin Text", Figtree, system-ui, sans-serif;
+
+    /* Set by the theme itself */
+    --juk-rail: 0px;             /* space taken by the library at the side */
+    --juk-foot: var(--juk-gap);  /* space below the page */
+    --juk-safe: env(safe-area-inset-top, 0px);
+    --juk-safe-foot: env(safe-area-inset-bottom, 0px);
+}
+
+/* ══ 2. COLOURS ═══════════════════════════════════════════════════════════
+   Every user picks an accent: Settings > Display > Theme.
+   All colours are light-dark(light, dark), "color-scheme" decides which side counts. */
+@@ACCENTS@@
+
+:root[data-theme], :root {
+    --juk-bg: light-dark(#e6e6e6, #000);          /* the frame */
+    --juk-panel: light-dark(#fff, #121212);       /* page and library */
+    --juk-s1: light-dark(#f5f5f5, #181818);
+    --juk-s2: light-dark(#eeeeee, #1f1f1f);
+    --juk-s3: light-dark(#e2e2e2, #2a2a2a);
+    --juk-s4: light-dark(#cfcfcf, #3e3e3e);
+    --juk-text: light-dark(#121212, #fff);
+    --juk-dim: light-dark(#5a5a5a, #b3b3b3);
+    --juk-solid: light-dark(#121212, #fff);       /* chips that are switched on, play buttons of the player */
+    --juk-on-solid: light-dark(#fff, #000);
+    --juk-line: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.12));
+    --juk-edge: light-dark(#757575, #7c7c7c);     /* outlines of buttons and fields */
+    --juk-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.1));
+    --juk-press: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.18));
+    --juk-danger: light-dark(#c4142f, #ff6b7a);
+    --juk-on-danger: light-dark(#fff, #000);
+    --juk-star: light-dark(#8a5a00, #ffc24b);
+    --juk-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+    --juk-shadow-small: 0 8px 8px rgb(0 0 0 / 0.3);
+    --juk-menu: light-dark(#fff, #282828);
+    --juk-tint: var(--juk-accent);                /* colour at the top of a page */
+    --juk-wash: color-mix(in srgb, var(--juk-tint) calc(var(--juk-glow) * 30%), var(--juk-panel));
+
+    /* Names from older Jellyfin themes, still read by plugins */
+    --primaryTextColor: var(--juk-text); --secondaryTextColor: var(--juk-dim); --accentTextColor: var(--juk-accent-text);
+
+    /* Theme Switcher plugin: its selection takes over colours and font */
+    --theme-switcher-background: var(--juk-menu);
+    --theme-switcher-text: var(--juk-text);
+    --theme-switcher-accent: var(--juk-accent);
+    --theme-switcher-accent-text: var(--juk-on);
+    --theme-switcher-font: var(--juk-font);
+    --theme-switcher-scheme: dark;
+
+    --jf-shape-borderRadius: 8px;
+    --jf-card-borderRadius: var(--juk-r-card);
+    --jf-palette-primary-main: var(--juk-accent-text);
+    --jf-palette-primary-light: var(--juk-accent-text);
+    --jf-palette-primary-dark: var(--juk-accent-text);
+    --jf-palette-primary-mainChannel: var(--juk-rgb);
+    --jf-palette-primary-contrastText: var(--juk-panel);
+    --jf-palette-secondary-main: var(--juk-text);
+    --jf-palette-secondary-light: var(--juk-text);
+    --jf-palette-secondary-dark: var(--juk-text);
+    --jf-palette-secondary-contrastText: var(--juk-panel);
+    --jf-palette-background-default: var(--juk-panel);
+    --jf-palette-background-paper: var(--juk-menu);
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-text-primary: var(--juk-text);
+    --jf-palette-text-secondary: var(--juk-dim);
+    --jf-palette-text-icon: var(--juk-dim);
+    --jf-palette-text-disabled: color-mix(in srgb, var(--juk-text) 38%, transparent);
+    --jf-palette-divider: var(--juk-line);
+    --jf-palette-action-active: var(--juk-text);
+    --jf-palette-action-hover: var(--juk-hover);
+    --jf-palette-action-selected: var(--juk-hover);
+    --jf-palette-action-focus: var(--juk-press);
+    --jf-palette-action-disabled: color-mix(in srgb, var(--juk-text) 34%, transparent);
+    --jf-palette-action-disabledBackground: color-mix(in srgb, var(--juk-text) 12%, transparent);
+    --jf-palette-error-main: var(--juk-danger);
+    --jf-palette-error-light: var(--juk-danger);
+    --jf-palette-error-contrastText: var(--juk-on-danger);
+    --jf-palette-starIcon-main: var(--juk-star);
+    --jf-palette-AppBar-defaultBg: transparent;
+    --jf-palette-AppBar-darkBg: transparent;
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-AppBar-darkColor: var(--juk-text);
+    --jf-palette-Button-inheritContainedBg: var(--juk-s3);
+    --jf-palette-Button-inheritContainedHoverBg: var(--juk-s4);
+    --jf-palette-FilledInput-bg: var(--juk-s3);
+    --jf-palette-FilledInput-hoverBg: var(--juk-s3);
+    --jf-palette-FilledInput-disabledBg: color-mix(in srgb, var(--juk-text) 4%, transparent);
+    --jf-palette-FilledInput-borderColor: var(--juk-edge);
+    --jf-palette-SnackbarContent-bg: var(--juk-solid);
+    --jf-palette-SnackbarContent-color: var(--juk-on-solid);
+    --jf-palette-Tooltip-bg: var(--juk-menu);
+    --jf-palette-Skeleton-bg: var(--juk-s3);
+    --jf-palette-LinearProgress-primaryBg: var(--juk-s4);
+    --jf-palette-Slider-primaryTrack: var(--juk-s4);
+    --jf-palette-TableCell-border: var(--juk-line);
+    --jf-palette-Chip-defaultBorder: var(--juk-edge);
+    --jf-palette-Avatar-defaultBg: var(--juk-s3);
+
+    /* Jellyfin's Apple TV theme has these the other way round */
+    --jf-palette-text-primaryChannel: 255 255 255; --jf-palette-text-secondaryChannel: 255 255 255; --jf-palette-action-activeChannel: 255 255 255; --jf-palette-action-selectedChannel: 255 255 255; --jf-palette-dividerChannel: 255 255 255;
+    --jf-palette-common-background: #000; --jf-palette-common-backgroundChannel: 0 0 0; --jf-palette-common-onBackground: #fff; --jf-palette-common-onBackgroundChannel: 255 255 255;
+}
+
+/* Only where CSS cannot tell light from dark by itself */
+@@LIGHT:start@@
+:root[data-theme="light"] {
+    color-scheme: light; --theme-switcher-scheme: light;
+    --juk-shadow: 0 8px 24px rgb(0 0 0 / 0.22); --juk-shadow-small: 0 4px 10px rgb(0 0 0 / 0.22);
+    --jf-palette-text-primaryChannel: 0 0 0; --jf-palette-text-secondaryChannel: 0 0 0; --jf-palette-action-activeChannel: 0 0 0; --jf-palette-action-selectedChannel: 0 0 0; --jf-palette-dividerChannel: 0 0 0;
+    --jf-palette-common-background: #fff; --jf-palette-common-backgroundChannel: 255 255 255; --jf-palette-common-onBackground: #000; --jf-palette-common-onBackgroundChannel: 0 0 0;
+}
+@@LIGHT:end@@
+
+/* Browsers from before 2024, mostly TVs: no light-dark(), so green on black */
+@supports not (color: light-dark(#000, #fff)) {
+    :root, :root[data-theme] {
+        --juk-accent: #1ed760; --juk-accent-hover: #3be477; --juk-accent-text: #1ed760; --juk-on: #000; --juk-bg: #000; --juk-panel: #121212; --juk-s1: #181818; --juk-s2: #1f1f1f; --juk-s3: #2a2a2a; --juk-s4: #3e3e3e;
+        --juk-text: #fff; --juk-dim: #b3b3b3; --juk-solid: #fff; --juk-on-solid: #000; --juk-line: rgb(255 255 255 / 0.12); --juk-edge: #7c7c7c; --juk-hover: rgb(255 255 255 / 0.1); --juk-press: rgb(255 255 255 / 0.18); --juk-danger: #ff6b7a; --juk-on-danger: #000; --juk-star: #ffc24b; --juk-menu: #282828; --juk-wash: #1a3a26;
+    }
+}
+/* Higher contrast */
+@media (prefers-contrast: more) {
+    :root, :root[data-theme] { --juk-dim: light-dark(#333, #dedede); --juk-edge: light-dark(#333, #d0d0d0); --juk-line: light-dark(rgb(0 0 0 / 0.5), rgb(255 255 255 / 0.5)); --juk-glow: 0; }
+}
+
+/* Words the theme adds. Languages without an entry simply do not show them */
+@@WORDS@@

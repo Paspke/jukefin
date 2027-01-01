@@ -1,0 +1,10 @@
+# Add these lines under "volumes:" of your Jellyfin service. ./favicon = this folder, next to your docker-compose.yml
+# The file names are the ones used by Jellyfin 12.4. After an update, check them with:
+#   docker exec jellyfin sh -c "ls /jellyfin/jellyfin-web | grep -E 'favicon|touchicon'"
+# With SELinux (Fedora etc.) replace :ro with :ro,z. In the linuxserver.io image the path is /usr/share/jellyfin/web.
+      - ./favicon/favicon.ico:/jellyfin/jellyfin-web/favicon.bc8d51405ec040305a87.ico:ro
+      - ./favicon/touchicon180.png:/jellyfin/jellyfin-web/touchicon.f5bbb798cb2c65908633.png:ro
+      - ./favicon/touchicon72.png:/jellyfin/jellyfin-web/favicons/touchicon72.png:ro
+      - ./favicon/touchicon114.png:/jellyfin/jellyfin-web/favicons/touchicon114.png:ro
+      - ./favicon/touchicon144.png:/jellyfin/jellyfin-web/favicons/touchicon144.png:ro
+      - ./favicon/touchicon512.png:/jellyfin/jellyfin-web/favicons/touchicon512.png:ro

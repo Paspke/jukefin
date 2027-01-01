@@ -1,0 +1,160 @@
+/* ══ 8. BUTTONS ═══════════════════════════════════════════════════════════
+   Pills. The main action in the accent colour, everything else with a thin outline */
+.raised, .fab, a[data-role="button"], .MuiButton-contained, .MuiButton-outlined {
+    position: relative; overflow: hidden; min-height: 40px; box-sizing: border-box; padding: 0.6em 1.6em; border: 0; border-radius: var(--juk-r-button) !important;
+    background: none; box-shadow: inset 0 0 0 1px var(--juk-edge); color: var(--juk-text); font-weight: 700 !important; font-size: 0.9375rem; letter-spacing: 0; text-transform: none !important;
+    transition: background var(--juk-fast), box-shadow var(--juk-fast), scale var(--juk-fast), color var(--juk-fast);
+}
+.MuiButton-outlined { border: 0 !important; }
+.button-submit, .raised.button-submit, .MuiButton-containedPrimary, .raised.raised-mini.btnPlay { background: var(--juk-accent) !important; color: var(--juk-on) !important; box-shadow: none !important; }
+.button-delete, .raised.button-delete, .MuiButton-containedError { background: var(--juk-danger) !important; color: var(--juk-on-danger) !important; box-shadow: none; }
+@media (hover: hover) {
+    :is(.raised, .fab, a[data-role="button"], .MuiButton-contained, .MuiButton-outlined):not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--juk-text); background: none; scale: 1.02; }
+    :is(.button-submit, .raised.button-submit, .MuiButton-containedPrimary):not(:disabled):hover { background: var(--juk-accent-hover) !important; }
+}
+:is(.raised, .fab, a[data-role="button"], .MuiButton-contained, .MuiButton-outlined):active { scale: 0.98 !important; }
+:is(.raised, .MuiButton-contained):disabled { opacity: 0.4; }
+.block.raised { scale: 1 !important; }
+.button-flat, .MuiButton-text { border-radius: var(--juk-r-button); text-transform: none; font-weight: 700; }
+.button-link { color: var(--juk-text) !important; }
+@media (hover: hover) { .button-link:hover { text-decoration: underline; } }
+.MuiFab-root { background: var(--juk-accent); color: var(--juk-on); box-shadow: var(--juk-shadow-small); }
+
+/* Icon buttons: grey, white under the mouse */
+.paper-icon-button-light { border-radius: 50%; color: var(--juk-dim); transition: background var(--juk-fast), color var(--juk-fast), scale var(--juk-fast); }
+.paper-icon-button-light > div { display: none; }
+@media (hover: hover) and (pointer: fine) { .paper-icon-button-light:hover:not(:disabled) { background: none; color: var(--juk-text); scale: 1.04; } }
+.paper-icon-button-light:active:not(:disabled) { background: none; scale: 0.94; }
+.buttonActive { color: var(--juk-accent-text) !important; }
+
+/* ══ 9. FORMS ═════════════════════════════════════════════════════════════ */
+.emby-input, .emby-textarea, .emby-select, .emby-select-withcolor, .MuiFilledInput-root, .MuiOutlinedInput-root {
+    background: var(--juk-s2) !important; color: var(--juk-text) !important; border: 0 !important; border-radius: var(--juk-r-small) !important; box-shadow: inset 0 0 0 1px var(--juk-edge) !important; min-height: 48px; box-sizing: border-box; padding: 0.7em 0.9em !important; font-size: 1rem; caret-color: var(--juk-accent-text);
+    transition: box-shadow var(--juk-fast), background-color var(--juk-fast);
+}
+@media (hover: hover) { :is(.emby-input, .emby-textarea, .emby-select, .emby-select-withcolor:not(.detailTrackSelect), .MuiFilledInput-root, .MuiOutlinedInput-root):hover:not(:disabled, :focus, .Mui-focused, .Mui-disabled) { box-shadow: inset 0 0 0 1px var(--juk-text) !important; } }
+:is(.emby-input, .emby-textarea, .emby-select-withcolor, .emby-select):focus, :is(.MuiFilledInput-root, .MuiOutlinedInput-root).Mui-focused { box-shadow: inset 0 0 0 2px var(--juk-text) !important; }
+.MuiFilledInput-root, .MuiOutlinedInput-root { padding: 0 !important; overflow: hidden; }
+.MuiInputBase-multiline { padding: 27px 14px 12px !important; }
+.MuiFilledInput-root::before, .MuiFilledInput-root::after, .MuiOutlinedInput-notchedOutline { display: none !important; }
+.inputLabel, .selectLabel, .textareaLabel, .checkboxListLabel { color: var(--juk-text) !important; font-weight: 700; font-size: 0.875rem; margin-bottom: 0.5em; }
+.MuiInputLabel-root { color: var(--juk-dim) !important; }
+.fieldDescription { color: var(--juk-dim); font-size: 0.8125rem; line-height: 1.25rem; padding-top: 0.4em; max-width: 72ch; }
+.selectArrowContainer { color: var(--juk-dim); }
+::placeholder { color: var(--juk-dim); opacity: 1; }
+
+/* Select menus. Firefox only allows colours, Chromium allows full styling (see below) */
+select option, select optgroup { background-color: var(--juk-menu) !important; color: var(--juk-text) !important; }
+select option:checked { background-color: var(--juk-s4) !important; }
+/* The same menu for Firefox, created by add-ons/jukefin-select-menu.js */
+.juk-menu { position: fixed; inset: auto; margin: 0; padding: 4px; box-sizing: border-box; max-width: min(560px, 92vw); overflow-y: auto; scrollbar-width: thin; border: 0; border-radius: var(--juk-r-small); color: var(--juk-text); background: var(--juk-menu); box-shadow: var(--juk-shadow); animation: juk-menu-in var(--juk-fast) var(--juk-ease); }
+@keyframes juk-menu-in { from { opacity: 0; transform: translateY(-6px); } }
+.juk-menu button { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 2px; background: none; color: inherit; font: 400 0.9375rem/1.25rem var(--juk-font); text-align: start; cursor: pointer; outline: none; transition: background var(--juk-fast); }
+.juk-menu button:is(:focus, :focus-visible) { background: var(--juk-hover); outline: none !important; box-shadow: none !important; }
+.juk-menu button[aria-selected="true"] { color: var(--juk-accent-text); }
+.juk-menu button[aria-selected="true"]::after { content: "\e5ca"; margin-inline-start: auto; font: 1.25rem/1 "Jukefin Icons"; }
+.juk-menu button:disabled { opacity: 0.4; cursor: default; }
+.juk-menu-group { padding: 10px 12px 4px; color: var(--juk-dim); font: 700 0.75rem/1.25rem var(--juk-font); }
+@supports (appearance: base-select) {
+    select:not([multiple], [size]) { appearance: base-select; display: inline-flex; align-items: center; white-space: nowrap; overflow: clip; overflow-clip-margin: content-box; }
+    select::picker-icon { display: none; }
+    select:not([multiple], [size])::picker(select) {
+        appearance: base-select; box-sizing: border-box; margin: 4px 0; padding: 4px; min-width: max(anchor-size(width), 200px); max-width: min(560px, 92vw); max-height: min(440px, 62vh); overflow-y: auto; scrollbar-width: thin;
+        border: 0; border-radius: var(--juk-r-small); color: var(--juk-text); background: var(--juk-menu); box-shadow: var(--juk-shadow);
+        opacity: 0; transform: translateY(-6px); transition: opacity var(--juk-fast), transform var(--juk-fast) var(--juk-ease), overlay var(--juk-fast) allow-discrete, display var(--juk-fast) allow-discrete;
+    }
+    select:open::picker(select) { opacity: 1; transform: none; }
+    @starting-style { select:open::picker(select) { opacity: 0; transform: translateY(-6px); } }
+    select:not([multiple], [size]) option { display: flex; align-items: center; gap: 12px; min-height: 40px; box-sizing: border-box; padding: 8px 12px; border-radius: 2px; background: none !important; font: 400 0.9375rem/1.25rem var(--juk-font); white-space: normal; cursor: pointer; transition: background var(--juk-fast); }
+    select:not([multiple], [size]) option::checkmark { order: 9; margin-inline-start: auto; content: "\e5ca"; font: 1.25rem/1 "Jukefin Icons"; }
+    select:not([multiple], [size]) option:is(:hover, :focus-visible) { background: var(--juk-hover) !important; outline: none; }
+    select:not([multiple], [size]) option:checked { color: var(--juk-accent-text) !important; }
+}
+
+/* Switches */
+.emby-checkbox-label { height: auto !important; min-height: 32px; padding-inline-start: 56px !important; }
+.emby-checkbox-label .checkboxOutline { inset-inline: 0 auto; top: 50%; width: 42px; height: 24px; margin-top: -12px; box-sizing: border-box; border: 0; border-radius: 12px; background: var(--juk-edge); overflow: visible; transition: background var(--juk-time) var(--juk-ease); }
+.emby-checkbox-label .checkboxOutline::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: inset-inline-start var(--juk-time) var(--juk-ease); }
+.emby-checkbox-label .checkboxOutline.checkboxOutline > .checkboxIcon.checkboxIcon { display: none !important; }
+.emby-checkbox-label .emby-checkbox:checked + span + .checkboxOutline { background: var(--juk-accent-text); }
+.emby-checkbox-label .emby-checkbox:checked + span + .checkboxOutline::after { inset-inline-start: 20px; background: var(--juk-panel); }
+@media (hover: hover) { .emby-checkbox-label:hover .emby-checkbox:not([disabled]) + span + .checkboxOutline { box-shadow: 0 0 0 4px var(--juk-hover); } }
+.emby-checkbox:focus-visible + span + .checkboxOutline { outline: 2px solid var(--juk-text); outline-offset: 2px; }
+.emby-checkbox[disabled] + span + .checkboxOutline { opacity: 0.38; }
+.MuiCheckbox-root, .MuiRadio-root { color: var(--juk-dim); }
+.MuiCheckbox-root.Mui-checked, .MuiRadio-root.Mui-checked { color: var(--juk-accent-text); }
+.mdl-radio__outer-circle { border-color: var(--juk-dim) !important; }
+.mdl-radio__inner-circle { background: var(--juk-accent-text) !important; }
+.MuiSwitch-track { border-radius: 99px; background: var(--juk-edge) !important; opacity: 1 !important; }
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background: var(--juk-accent-text) !important; }
+.MuiSwitch-thumb { background: #fff; }
+
+/* Sliders: a thin line, the accent colour and a handle under the mouse */
+.mdl-slider { color: var(--juk-text) !important; }
+.mdl-slider-background-flex { height: 4px !important; margin-top: -2px !important; border-radius: 2px; background: color-mix(in srgb, var(--juk-text) 30%, transparent) !important; overflow: hidden; }
+.mdl-slider-background-flex-inner { height: 100% !important; background: none !important; }
+.mdl-slider-background-upper { background: color-mix(in srgb, var(--juk-text) 26%, transparent) !important; }
+.mdl-slider-background-lower { height: 100% !important; background: var(--juk-text) !important; border-radius: 2px; transition: background var(--juk-fast); }
+.mdl-slider::-webkit-slider-thumb { background: #fff !important; width: 12px !important; height: 12px !important; border-radius: 50% !important; border: 0 !important; box-shadow: 0 2px 4px rgb(0 0 0 / 0.5) !important; transform: none !important; opacity: 0 !important; transition: opacity var(--juk-fast); }
+.mdl-slider::-moz-range-thumb { background: #fff !important; width: 12px !important; height: 12px !important; border-radius: 50% !important; border: 0 !important; box-shadow: 0 2px 4px rgb(0 0 0 / 0.5) !important; transform: none !important; opacity: 0 !important; transition: opacity var(--juk-fast); }
+.mdl-slider:is(:hover, :focus-visible, :active)::-webkit-slider-thumb { opacity: 1 !important; }
+.mdl-slider:is(:hover, :focus-visible, :active)::-moz-range-thumb { opacity: 1 !important; }
+.mdl-slider-container:has(.mdl-slider:is(:hover, :focus-visible, :active)) .mdl-slider-background-lower { background: var(--juk-accent-text) !important; }
+.mdl-slider:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--juk-text); outline-offset: 2px; }
+.mdl-slider:focus-visible::-moz-range-thumb { outline: 2px solid var(--juk-text); outline-offset: 2px; }
+.sliderBubble { background: var(--juk-menu) !important; color: var(--juk-text) !important; border-radius: var(--juk-r-small) !important; border: 0; box-shadow: var(--juk-shadow-small); overflow: hidden; }
+.sliderBubble:has(.chapterThumbContainer) { border-radius: var(--juk-r-card) !important; background: none !important; }
+.sliderBubbleText { font-weight: 500; font-size: 0.875rem; }
+.chapterThumbContainer { border-radius: var(--juk-r-card); overflow: hidden; box-shadow: var(--juk-shadow); }
+.chapterThumbTextContainer { background: linear-gradient(0deg, rgb(0 0 0 / 0.8), transparent) !important; color: #fff; }
+
+/* ══ 10. LISTS ════════════════════════════════════════════════════════════ */
+.listItem { border: 0 !important; border-radius: var(--juk-r-small); min-height: 56px; box-sizing: border-box; padding-block: 8px; margin: 0; color: var(--juk-text); transition: background var(--juk-fast); }
+.listItem-border { border: 0 !important; }
+.listItemImage { border-radius: var(--juk-r-small) !important; }
+.listItemImage-large { border-radius: var(--juk-r-card) !important; overflow: hidden; }
+.listItem-indexnumber, .listItem-indexnumberleft { color: var(--juk-dim); font-variant-numeric: tabular-nums; }
+.listItemMediaInfo, .listItem .secondary { color: var(--juk-dim); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.listItemBody > .listItemBodyText:first-child { color: var(--juk-text); font-weight: 500; }
+.listItemMediaInfo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.listItemImageButton { background: var(--juk-accent) !important; color: var(--juk-on) !important; border: 0 !important; border-radius: 50% !important; }
+@media (hover: hover) and (pointer: fine) {
+    .listItem:hover { background: var(--juk-hover); }
+    /* The play button of a row appears with the mouse or the keyboard */
+    :root:not(.layout-tv) .listItemImageButton { opacity: 0; transition: opacity var(--juk-time), background var(--juk-fast); }
+    :root:not(.layout-tv) .listItem:is(:hover, :focus-within) .listItemImageButton { opacity: 1; }
+}
+.listItem:focus { background: var(--juk-press) !important; }
+.playlistIndexIndicatorImage, .listItem .playlistIndexIndicatorImage { border-radius: var(--juk-r-small); }
+
+/* ══ 11. MENUS, WINDOWS, NOTICES ══════════════════════════════════════════ */
+.MuiPopover-paper, .MuiAutocomplete-paper, .actionSheet { background: var(--juk-menu) !important; color: var(--juk-text); border: 0 !important; border-radius: var(--juk-r-small) !important; box-shadow: var(--juk-shadow) !important; overflow: hidden; }
+.dialog:not(.actionSheet), .MuiDialog-paper { background: var(--juk-menu) !important; color: var(--juk-text); border: 0 !important; border-radius: var(--juk-r-dialog) !important; box-shadow: var(--juk-shadow) !important; overflow: hidden; }
+.dialog-fullscreen, .dialog.dialog-fullscreen, .actionsheet-fullscreen { border-radius: 0 !important; background: var(--juk-panel) !important; }
+.dialogBackdropOpened, .MuiBackdrop-root:not(.MuiBackdrop-invisible) { background: rgb(0 0 0 / 0.6) !important; opacity: 1 !important; }
+.formDialogHeader, .formDialogFooter { background: none !important; box-shadow: none !important; border: 0 !important; }
+.formDialogHeader:not(.formDialogHeader-clear) { padding: 16px 20px 8px !important; }
+.formDialogHeaderTitle { font-weight: 700; font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.02em; }
+.actionSheetContent { padding: 4px !important; }
+.actionSheetTitle { font-weight: 700; padding: 12px 12px 6px !important; }
+.actionSheetMenuItem, .MuiPopover-paper .MuiMenuItem-root, .MuiAutocomplete-option { border-radius: 2px !important; margin: 0 !important; min-height: 40px; font-weight: 400; font-size: 0.9375rem; transition: background var(--juk-fast) !important; }
+.MuiMenu-list { padding: 4px; }
+.MuiPopover-paper .MuiMenuItem-root { padding: 8px 12px; }
+.MuiMenuItem-root .MuiListItemIcon-root, .actionsheetMenuItemIcon { color: var(--juk-dim); }
+.MuiPopover-paper .MuiListItemIcon-root { min-width: 36px; }
+.MuiMenuItem-root.Mui-selected { background: none !important; color: var(--juk-accent-text); }
+.MuiMenuItem-root.Mui-selected .MuiListItemIcon-root { color: inherit; }
+.actionsheetDivider { background: var(--juk-line); margin: 4px 0; }
+.actionSheetMenuItem:focus { background: var(--juk-hover) !important; }
+@media (hover: hover) { .actionSheetMenuItem:hover, .MuiPopover-paper .MuiMenuItem-root:hover, .MuiAutocomplete-option:hover { background: var(--juk-hover) !important; } }
+.MuiAccordion-root { background: none !important; box-shadow: none !important; border: 0 !important; border-radius: var(--juk-r-small) !important; margin: 0 !important; }
+.MuiAccordionSummary-root { border-radius: 2px; } .MuiAccordionSummary-root:hover { background: var(--juk-hover); }
+.MuiPopover-paper:has(.MuiAccordion-root) { padding: 4px; margin-top: 4px; }
+.MuiAccordion-root::before { display: none; }
+.MuiTooltip-tooltip { border-radius: var(--juk-r-small); padding: 6px 10px; font-size: 0.875rem; font-weight: 500; background: var(--juk-menu); color: var(--juk-text); box-shadow: var(--juk-shadow-small); }
+.toast, .MuiSnackbarContent-root { background: var(--juk-solid) !important; color: var(--juk-on-solid) !important; border: 0; border-radius: var(--juk-r-card) !important; padding: 0.9em 1.5em !important; box-shadow: var(--juk-shadow); font-weight: 500; font-size: 1rem; }
+.toastContainer { bottom: var(--juk-foot) !important; }
+.MuiAlert-root { border-radius: var(--juk-r-card); background: var(--juk-s3); color: var(--juk-text); }
+.emby-collapsible-button { border: 0 !important; border-radius: var(--juk-r-card); background: var(--juk-s1); padding: 0.9em 1.1em !important; }
+.collapseContent { background: none !important; }
+.paperList { background: var(--juk-s1); border-radius: var(--juk-r-card); overflow: hidden; padding: 8px; }

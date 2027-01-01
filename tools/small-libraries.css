@@ -1,0 +1,17 @@
+/* Two rows of wide buttons: the picture on the left, the name beside it */
+.homeSectionsContainer .scrollSlider:has(> @@LIB@@) { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; width: auto !important; white-space: normal; padding-inline: 12px; }
+.homeSectionsContainer .scrollSlider > @@LIB@@ {
+    width: auto !important; margin: 0;
+    & .cardBox { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 !important; margin: 0 !important; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--juk-text) 10%, transparent); }
+    & .cardScalable { flex: none; width: 64px; height: 64px; border-radius: 4px 0 0 4px; container-type: inline-size; }
+    & .cardPadder { padding: 0 !important; height: 100%; }
+    & .cardImageContainer { background-position: 88% 72% !important; background-size: auto 185% !important; }
+    & .cardImageContainer::after, & .cardOverlayContainer { display: none !important; }
+    & .cardText { display: block !important; flex: 1; min-width: 0; padding: 0 12px 0 0 !important; font-weight: 700; }
+}
+.homeSectionsContainer :has(> .emby-scroller .scrollSlider > @@LIB@@) > .emby-scrollbuttons { display: none; }
+@media (hover: hover) and (pointer: fine) { .homeSectionsContainer .scrollSlider > @@LIB@@:hover .cardBox { background: color-mix(in srgb, var(--juk-text) 20%, transparent) !important; } }
+@media (max-width: 599.95px) {
+    .homeSectionsContainer .scrollSlider:has(> @@LIB@@) { grid-template-columns: 1fr 1fr; padding-inline: 0; }
+    .homeSectionsContainer .scrollSlider > @@LIB@@ { & .cardBox { height: 56px; gap: 8px; } & .cardScalable { width: 56px; height: 56px; } & .cardText { font-size: 0.8125rem; } }
+}

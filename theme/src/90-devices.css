@@ -1,0 +1,215 @@
+/* ══ 21. PHONE AND TABLET ═════════════════════════════════════════════════
+   A layout of its own: Home, search and library at the bottom, account and tabs at the top, pictures across the whole width.
+   Home, back and the tabs are buttons of Jellyfin's classic header. It is still there and works, only hidden */
+.layout-mobile { --juk-side: 16px; --juk-inset: 0px; --juk-bar: 56px; --juk-nav: calc(60px + var(--juk-safe-foot)); --juk-foot: var(--juk-nav); --juk-hero: clamp(280px, 50vh, 480px); --juk-logo-size: 26px; }
+.layout-mobile :is(.padded-left:not(.MuiToolbar-root), .emby-scroller, .itemsContainer.vertical-wrap.padded-left) { padding-left: var(--juk-side) !important; }
+.layout-mobile :is(.padded-right:not(.MuiToolbar-root), .emby-scroller, .itemsContainer.vertical-wrap.padded-left) { padding-right: var(--juk-side) !important; }
+.layout-mobile main { padding-bottom: var(--juk-nav); }
+.layout-mobile:has(.nowPlayingBar:not(.hide, .nowPlayingBar-hidden)) main { padding-bottom: calc(var(--juk-nav) + 64px); }
+
+/* Windows of a computer that are too narrow for the library: menu, logo, actions */
+.MuiAppBar-root > .MuiToolbar-root:first-child:not(:has(> .MuiStack-root))::after { content: ""; order: 1; flex: 0 1 auto; min-width: 0; margin-inline-end: auto; height: var(--juk-logo-size); aspect-ratio: var(--juk-logo-ratio); background: var(--juk-logo-paint) left center / contain no-repeat; -webkit-mask: var(--juk-logo-mask) left center / contain no-repeat; mask: var(--juk-logo-mask) left center / contain no-repeat; }
+.MuiAppBar-root > .MuiToolbar-root:first-child:not(:has(> .MuiStack-root)) > .MuiBox-root { order: 2; margin-inline-start: 0 !important; }
+@media (max-width: 599.95px) { .MuiAppBar-root > .MuiToolbar-root:first-child { padding: 0 8px 0 4px !important; gap: 4px; } }
+
+.layout-mobile:has(.MuiAppBar-root:not(.osdHeader) > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child) {
+    &:has(:is(#indexPage, #moviesPage, #tvshowsPage, #musicPage, #booksPage, .libraryPage:not(#videoOsdPage, .itemDetailPage, .userPreferencesPage, .nowPlayingPage)):not(.hide)) .MuiAppBar-root { background: var(--juk-wash); }
+    & .libraryPage:not(#videoOsdPage, .itemDetailPage, .userPreferencesPage, .nowPlayingPage) { box-shadow: 0 -12px 0 var(--juk-wash); }
+    & .MuiAppBar-root > .MuiToolbar-root:first-child { padding: 0 8px !important; gap: 4px; justify-content: flex-end; &::after { display: none; } }
+    & .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root { gap: 0; }
+    & .MuiAppBar-root .MuiIconButton-root { width: 44px; height: 44px; color: var(--juk-text); }
+    & .MuiAppBar-root .MuiIconButton-root:has(> .MuiAvatar-root) { background: none; }
+
+    /* ── The bar at the bottom ── */
+    & .MuiAppBar-root::before { content: ""; position: fixed; inset: auto 0 0; height: var(--juk-nav); background: var(--juk-bg); border-top: 1px solid var(--juk-line); box-sizing: border-box; }
+    & .MuiAppBar-root > .MuiToolbar-root:first-child :is(.MuiIconButton-root:first-child:not(.MuiBox-root > *), a[href*="#/search"]), & .skinHeader .headerHomeButton {
+        position: fixed; bottom: var(--juk-safe-foot); width: 33.34%; height: 60px; margin: 0; padding: 0 2px 2px !important; border-radius: 0; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: none; color: var(--juk-dim); font-size: 1rem; scale: 1;
+        &::after { content: attr(aria-label); max-width: 100%; font: 500 0.6875rem/1rem var(--juk-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        &:active { color: var(--juk-text); }
+    }
+    & .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child { inset-inline-start: 66.66%; &::after { content: var(--juk-w-library, attr(aria-label)) !important; } & svg { display: none; } &::before { content: "\e04a"; font: 1.625rem/1 "Jukefin Icons"; } }
+    & .MuiAppBar-root > .MuiToolbar-root:first-child a[href*="#/search"] { inset-inline-start: 33.33%; & svg { font-size: 1.625rem; } }
+    & .skinHeader .headerHomeButton { inset-inline-start: 0; z-index: 1101; &::after { content: attr(title) !important; } & .material-icons { font-size: 1.625rem; } }
+    &:has(#indexPage:not(.hide)) .skinHeader .headerHomeButton, &:has(#searchPage:not(.hide)) .MuiAppBar-root a[href*="#/search"] { color: var(--juk-text) !important; & .material-icons { font-variation-settings: "FILL" 1; } }
+
+    /* ── Pieces of the classic header ── */
+    & div:has(> .skinHeader) { display: contents !important; }
+    & .skinHeader, & .skinHeader :is(.headerTop, .headerLeft) { display: contents !important; }
+    & .skinHeader :is(.headerRight, .mainDrawerButton, .pageTitle) { display: none !important; }
+    & .skinHeader .headerBackButton:not(.hide) { position: fixed; z-index: 1101; top: calc((var(--juk-bar) - 44px) / 2 + var(--juk-safe)); inset-inline-start: 8px; width: 44px; height: 44px; margin: 0; padding: 0; display: grid; place-items: center; color: var(--juk-text); font-size: 1rem; }
+    & .skinHeader .headerTabs { display: none !important; }
+    &:has(#indexPage:not(.hide)) .skinHeader .headerTabs:not(.hide) { position: fixed; z-index: 1101; top: var(--juk-safe); inset-inline-start: 60px; display: flex !important; align-items: center; height: var(--juk-bar); width: auto; max-width: calc(100vw - 164px); margin: 0; overflow: auto hidden; scrollbar-width: none; }
+    &:has(#indexPage:not(.hide)) .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child { order: -1; margin-inline-end: auto !important; }
+    &:has(#indexPage:not(.hide)) .skinHeader .headerBackButton { display: none; }
+}
+.layout-mobile #indexPage { padding-top: 8px !important; }
+
+/* Pages where Jellyfin puts the links into the bar instead of the menu (pages of plugins) */
+@media (max-width: 599.95px) {
+    .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiStack-root > :nth-child(2)) { justify-content: flex-end; }
+    .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root:has(> :nth-child(2)) {
+        position: fixed; inset: auto 0 0; height: calc(60px + var(--juk-safe-foot)); margin: 0; padding: 0 4px var(--juk-safe-foot); box-sizing: border-box; display: flex; flex-direction: row; align-items: stretch; gap: 0; overflow: auto hidden; scrollbar-width: none; background: var(--juk-bg); border-top: 1px solid var(--juk-line);
+        & > :is(.MuiButton-root, [id^="customTabButton"]) { flex: 1 0 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; padding: 0 4px; margin: 0; border-radius: 0; color: var(--juk-dim); font-size: 0.6875rem; line-height: 1rem; font-weight: 500; overflow: hidden; white-space: nowrap; }
+        & > .MuiButton-root .MuiButton-icon { margin: 0; } & > .MuiButton-root .MuiSvgIcon-root { font-size: 1.5rem; }
+        & > .MuiButton-root:has(.MuiButton-endIcon) { flex-direction: column-reverse; }
+        & > .MuiButton-root:has(.MuiButton-startIcon > img) { flex-basis: 56px; font-size: 0; & img { display: none; } & .MuiButton-startIcon::before { content: "\e88a"; font: 1.625rem/1 "Jukefin Icons"; } }
+    }
+    :root:has(.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root > :nth-child(2)) { --juk-foot: calc(60px + var(--juk-safe-foot)); & main { padding-bottom: 60px; } }
+}
+
+/* Library: large title, tools below */
+.layout-mobile .MuiAppBar-root > .MuiToolbar-root:nth-child(2) { --juk-bar: 44px; padding: 0 var(--juk-side) !important; height: 52px; background: none; }
+.layout-mobile .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiTypography-root { font-size: 1.75rem; line-height: 2.25rem; }
+.layout-mobile .MuiAppBar-root:has(> .MuiToolbar-root:nth-child(2)) + div[aria-hidden="true"] { height: calc(var(--juk-bar) + 52px + var(--juk-safe)) !important; }
+.layout-mobile .MuiAppBar-root .MuiButtonGroup-text:has(> .Mui-disabled:first-child + .Mui-disabled:last-child) { display: none; }   /* only one page: no paging buttons */
+@media (max-width: 599.95px) {
+    :root:not(.layout-tv) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) { height: auto; flex-wrap: wrap; row-gap: 4px; padding-bottom: 6px !important; }
+    :root:not(.layout-tv) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) > .MuiStack-root { margin: 0; flex: 1 0 100%; }
+    /* as on an album page: small actions first, the play button at the end */
+    :root:not(.layout-tv) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) > .MuiStack-root > .MuiBox-root:has(> .MuiButtonGroup-contained) { order: 9; margin-inline-start: auto !important; flex: 0 0 auto; }
+    :root:not(.layout-tv) .MuiAppBar-root .MuiButtonGroup-contained .MuiButton-root:first-child { order: 2; }
+    :root:not(.layout-tv) .MuiAppBar-root .MuiButtonGroup-root .MuiButton-root { min-width: 42px; }
+    :root:not(.layout-tv) .MuiAppBar-root:has(> .MuiToolbar-root:nth-child(2) > .MuiStack-root) + div[aria-hidden="true"] { height: calc(var(--juk-bar) + 102px + var(--juk-safe)) !important; }
+}
+
+/* A-Z: bare letters that always fit the height */
+.layout-mobile .alphaPicker-fixed-right { top: calc(var(--juk-bar) + 112px) !important; bottom: calc(var(--juk-foot) + 8px) !important; height: auto !important; right: 0 !important; width: 20px; }
+.layout-mobile .alphaPicker-fixed-right > * { height: 100%; padding: 0; background: none !important; }
+.layout-mobile .alphaPicker-fixed-right .MuiToggleButtonGroup-root { height: 100%; width: 100%; }
+.layout-mobile .alphaPicker-fixed-right .MuiToggleButton-root { flex: 0 1 22px; min-height: 0; width: 20px; padding: 0; margin: 0; font-size: 0.6875rem; line-height: 1; }
+.layout-mobile .alphaPicker-fixed-right ~ .itemsContainer.itemsContainer.itemsContainer.itemsContainer { padding-right: 24px !important; }
+@media (min-width: 600px) { .layout-mobile .alphaPicker-fixed-right { top: calc(var(--juk-bar) + 60px) !important; } }
+@media (max-height: 480px) { .layout-mobile .alphaPicker-fixed-right { display: none !important; } }
+
+/* Cards: a tap opens the page, so covers stay free of buttons */
+:root.layout-mobile .cardBox { padding: 0 !important; margin: 0 10px 0 0 !important; } :root.layout-mobile[dir="rtl"] .cardBox { margin: 0 0 0 10px !important; }
+.layout-mobile .card .cardBox-bottompadded { margin-bottom: 8px !important; }
+.layout-mobile .card :is(.cardOverlayButton-br, .cardScalable .MuiButtonGroup-root):not(:is(.personCard, [data-type="Person"], [data-type="MusicArtist"]) *) { display: none !important; }
+.layout-mobile .vertical-wrap .card { margin-bottom: 8px; }
+.layout-mobile .cardText { font-size: 0.875rem; line-height: 1.25rem; } .layout-mobile .cardText-secondary, .layout-mobile .cardText-secondary a { font-size: 0.8125rem; line-height: 1.125rem; }
+.layout-mobile .sectionTitle { font-size: 1.375rem; line-height: 1.75rem; }
+.layout-mobile .verticalSection > .sectionTitle-cards, .layout-mobile .sectionTitleContainer { margin-top: 0; }
+@media (max-width: 599.95px) {
+    .layout-mobile .scrollSlider > .overflowBackdropCard { width: 64vw !important; }
+    .layout-mobile .scrollSlider > .overflowBackdropCard[data-type="CollectionFolder"], .layout-mobile .scrollSlider > .overflowBackdropCard[data-type="UserView"] { width: 46vw !important; }
+    .layout-mobile .scrollSlider > .overflowPortraitCard { width: 34vw !important; }
+    .layout-mobile .scrollSlider > .overflowSquareCard { width: 38vw !important; }
+}
+
+/* ── Details page: picture, title, actions with the play button at the end ── */
+.layout-mobile body:has(#itemDetailPage:not(.hide)) .backdropContainer { display: none; }
+.layout-mobile:has(#itemDetailPage:not(.hide)) .MuiAppBar-root { background: none !important; pointer-events: none; & > * { pointer-events: auto; } & > .MuiToolbar-root { pointer-events: none; & > * { pointer-events: auto; } } }
+.layout-mobile:has(#itemDetailPage:not(.hide)) :is(.MuiAppBar-root > .MuiToolbar-root > .MuiBox-root .MuiIconButton-root:not([href]), .skinHeader .headerBackButton) { color: #fff !important; background: rgb(0 0 0 / 0.5) !important; width: 40px !important; height: 40px !important; margin-inline-start: 6px !important; }
+.layout-mobile #itemDetailPage:not(.hide) { display: flow-root !important; }
+.layout-mobile #itemDetailPage {
+    position: relative; margin-top: calc((var(--juk-bar) + var(--juk-safe)) * -1); padding-top: calc(var(--juk-bar) + var(--juk-safe)) !important; --juk-ambient-top: 0px;
+    & .detailPageWrapperContainer, & .detailRibbon { background: none !important; height: auto !important; position: static !important; }
+    & .detailRibbon { display: block !important; margin: 0 !important; padding: 0 var(--juk-side) !important; }
+    & .detailPagePrimaryContainer { padding: 0 !important; position: static !important; }
+    & .infoWrapper { text-align: start; position: static !important; }
+    & .nameContainer, & .nameContainer > * { text-align: start !important; align-items: flex-start !important; justify-content: flex-start; }
+    & .infoWrapper > * { margin-inline: 0 !important; padding-inline: 0 !important; width: 100%; }
+    & .infoWrapper .detailImageContainer { display: flex !important; justify-content: center; align-items: flex-end; position: static !important; margin: 8px 0 20px !important; }
+    & .infoWrapper .detailImageContainer :is(.card, .cardBox, .cardScalable) { position: static !important; transform: none !important; filter: none !important; z-index: auto !important; flex: none; max-width: none !important; margin: 0 !important; padding: 0 !important; overflow: visible; background: none !important; }
+    & .infoWrapper .detailImageContainer .cardScalable { width: 100%; }
+    & .infoWrapper .detailImageContainer :is(.cardPadder, .blurhash-canvas, .cardScalable::after) { display: none !important; }
+    & .infoWrapper .detailImageContainer .cardImageContainer { position: static !important; display: block; width: 100%; aspect-ratio: 1; border-radius: var(--juk-r-small) !important; background-size: cover; background-position: center; background-color: var(--juk-s3); box-shadow: 0 4px 40px rgb(0 0 0 / 0.45); }
+    & .infoWrapper .detailImageContainer .portraitCard .cardImageContainer { aspect-ratio: 2 / 3; } & .infoWrapper .detailImageContainer .backdropCard .cardImageContainer { aspect-ratio: 16 / 9; }
+    & .infoWrapper .detailImageContainer .card.squareCard { width: min(64vw, 300px, 50vh) !important; }
+    & .infoWrapper .detailImageContainer .card.backdropCard { width: min(100%, 440px, 80vh) !important; }
+    & .infoWrapper .detailImageContainer .card.portraitCard { width: min(46vw, 210px, 40vh) !important; }
+
+    /* Films and series: their picture takes this place. The space is fixed, so nothing moves once it has loaded. The poster only steps in when there is none */
+    & .itemBackdrop { height: var(--juk-hero); margin: 0 !important; background-position: center top !important; }
+    &:has(.btnPlaystate[data-type="Movie"], .btnPlaystate[data-type="Series"]) .infoWrapper .detailImageContainer { height: calc(var(--juk-hero) - var(--juk-bar) - 96px); margin: 0 0 12px !important; }
+    &:has(.btnPlaystate[data-type="Movie"], .btnPlaystate[data-type="Series"]) .infoWrapper .detailImageContainer .card.portraitCard { width: calc((var(--juk-hero) - var(--juk-bar) - 104px) / 1.5) !important; animation: juk-late 0.3s 1.2s ease both; }
+    &:has(.itemBackdrop[style*="/Backdrop"]):has(.btnPlaystate[data-type="Movie"], .btnPlaystate[data-type="Series"]) .infoWrapper .detailImageContainer .card.portraitCard { visibility: hidden; }
+
+    & .itemName.infoText { font-size: clamp(1.875rem, 9vw, 2.75rem); line-height: 1.08; }
+    & .itemName:not(.parentNameLast, .parentName) { font-size: 1.125rem; }
+    & .itemMiscInfo-primary { justify-content: flex-start; font-size: 0.8125rem; }
+    & .mainDetailButtons { margin: 10px 0 0 !important; gap: 4px; justify-content: flex-start; flex-wrap: nowrap; & > .btnPlay { order: 99; margin: 0 !important; margin-inline-start: auto !important; flex: none; } & > .detailButton:first-child:not(.btnPlay), & > .btnPlay + .detailButton { margin-inline-start: -8px !important; } }
+    & .detailPagePrimaryContent { padding: 4px var(--juk-side) 0 !important; margin: 0 !important; }
+    & .detailSection { display: flex; flex-direction: column; margin: 0; gap: 0; }
+    & .trackSelections { order: 2; margin-top: 16px !important; }
+    & .itemDetailsGroup { order: 3; margin: 20px 0 0 !important; }
+    & .tagline { margin-top: 8px; font-size: 1rem; }
+    & .overview { font-size: 0.9375rem; line-height: 1.5; }
+    & .detailPageSecondaryContainer { padding: 20px 0 32px !important; margin: 0 !important; background: none; }
+    & .detailVerticalSection { margin-bottom: 8px; }
+    & .detailPageSecondaryContainer .sectionTitle { padding-left: var(--juk-side); }
+    & .detailPageSecondaryContainer .itemsContainer.vertical-list { padding-inline: 4px !important; margin-inline: 0; }
+    & .emby-scroller.no-padding { margin-inline: 0 !important; }
+    & .collectionItems :is(.sectionTitle, .sectionTitleContainer, .itemsContainer) { padding-inline: 0 !important; margin-inline: 0 !important; }
+    & .vertical-list .listItem .listViewUserDataButtons { margin-inline-end: 0 !important; }
+    & .vertical-list .listItem:has(.listItem-indexnumberleft) .listItemMediaInfo { min-width: 40px; }
+}
+
+@media (max-height: 480px) { .layout-mobile { --juk-hero: 236px; } }   /* phone on its side */
+
+/* Now playing: a small card above the bar, progress along its lower edge */
+.layout-mobile .appfooter { bottom: calc(var(--juk-nav) + 6px) !important; }
+.layout-mobile .nowPlayingBar { margin: 0 8px; width: auto !important; background: none !important; }
+.layout-mobile .nowPlayingBarTop { height: 56px !important; display: flex; align-items: center; box-sizing: border-box; padding: 0 8px !important; border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--juk-accent) 24%, var(--juk-s2)); box-shadow: var(--juk-shadow-small); position: relative; }
+.layout-mobile .nowPlayingBarInfoContainer { flex: 1; height: auto; margin: 0; }
+.layout-mobile .nowPlayingImage { width: 40px !important; height: 40px !important; }
+.layout-mobile .nowPlayingBarSecondaryText { color: color-mix(in srgb, var(--juk-text) 78%, transparent); }
+.layout-mobile .nowPlayingBarPositionContainer { position: absolute !important; top: auto !important; bottom: 0 !important; left: 8px !important; right: 8px !important; width: auto !important; height: 3px; overflow: hidden; }
+.layout-mobile .nowPlayingBarPositionContainer .mdl-slider-background-flex { height: 2px !important; }
+.layout-mobile .nowPlayingBar .mediaButton { width: 44px; height: 44px; color: var(--juk-text); }
+.layout-mobile .nowPlayingBar .playPauseButton { background: none !important; color: var(--juk-text) !important; } .layout-mobile .nowPlayingBar .playPauseButton .material-icons { font-size: 2rem; }
+.layout-mobile .nowPlayingBarPositionContainer .mdl-slider::-webkit-slider-thumb { opacity: 0 !important; }
+.layout-mobile .nowPlayingBarPositionContainer .mdl-slider::-moz-range-thumb { opacity: 0 !important; }
+.layout-mobile .nowPlayingInfoContainer { padding: 8px var(--juk-side) 24px !important; }
+
+/* Action menus: a sheet from below with a handle */
+.layout-mobile .actionSheet.actionsheet-not-fullscreen { position: fixed !important; inset: auto 0 0 !important; width: auto !important; max-width: 640px !important; max-height: 78vh !important; background: var(--juk-s2) !important; margin: 0 auto !important; border-radius: 16px 16px 0 0 !important; animation: juk-sheet 0.35s var(--juk-ease) both !important; }
+.layout-mobile .actionSheet.actionsheet-not-fullscreen::before { content: ""; position: absolute; z-index: 1; top: 10px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--juk-edge); }
+.layout-mobile .actionSheet .actionSheetContent { max-height: 78vh; box-sizing: border-box; padding: 28px 8px calc(12px + var(--juk-safe-foot)) !important; }
+.layout-mobile .actionSheet .actionSheetScroller { max-height: none !important; width: 100%; }
+.layout-mobile .actionSheet .actionSheetMenuItem { min-height: 52px; font-size: 1rem; }
+@keyframes juk-sheet { from { transform: translateY(100%); } }
+
+/* Video */
+.layout-mobile .videoOsdBottom { padding: 60px 12px 12px !important; }
+.layout-mobile .videoOsdBottom .buttons { flex-wrap: nowrap; gap: 0; justify-content: space-between; }
+.layout-mobile .videoOsdBottom .paper-icon-button-light { width: 40px; height: 44px; flex: 0 1 auto; min-width: 30px; }
+.layout-mobile .videoOsdBottom .btnPause { width: 52px !important; height: 52px !important; min-width: 52px; margin: 0 4px !important; }
+.layout-mobile .osdHeader .MuiToolbar-root { flex-wrap: nowrap; } .layout-mobile .osdHeader .MuiBox-root { flex-wrap: nowrap; flex-shrink: 0; }
+.osdHeader .MuiToolbar-root::after { display: none !important; }
+.layout-mobile .osdHeader .MuiTypography-root { font-size: 1.0625rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.layout-mobile .osdHeader .MuiIconButton-root { width: 44px; height: 44px; }
+
+.layout-mobile:has(.nowPlayingBar:not(.hide, .nowPlayingBar-hidden)) :is(.toastContainer, .jellyfin-enhanced-toast) { margin-bottom: 64px; }
+
+/* Settings and sign-in */
+.layout-mobile .page .MuiTypography-h2 { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
+.layout-mobile #loginPage > .padded-left { padding: 112px 20px 24px !important; background: none; box-shadow: none; &::before { top: 24px; height: 40px; } }
+
+/* ══ 22. TV ═══════════════════════════════════════════════════════════════
+   The focus has to be seen from the sofa: a white frame and a lift on covers, solid white on buttons and rows. No blur */
+.layout-tv #itemDetailPage:has(.detailImageContainer .squareCard) { background: linear-gradient(var(--juk-wash), transparent 560px) no-repeat; }
+.layout-tv { --juk-side: 3.3vw; --juk-bar: 72px; --juk-r-card: 10px; }
+.layout-tv .cardBox { margin-right: 24px !important; transition: transform 0.25s var(--juk-ease); }
+.layout-tv .card:focus .cardBox { transform: scale(1.06); }
+.layout-tv .card:focus .cardScalable { box-shadow: 0 0 0 4px var(--juk-solid); } .layout-tv .card:focus .cardScalable::after { box-shadow: none; }
+.layout-tv .card:focus .cardText-first { font-weight: 700; }
+.layout-tv :is(.raised, .emby-tab-button, .detailButton, .paper-icon-button-light, .listItem):focus { background: var(--juk-solid) !important; color: var(--juk-on-solid) !important; outline: none; }
+.layout-tv .listItem:focus { --juk-text: var(--juk-on-solid); --juk-dim: var(--juk-on-solid); }
+.layout-tv .emby-tab-button { min-height: 48px; padding: 0 22px !important; font-size: 1rem; }
+.layout-tv .emby-tab-button:focus { box-shadow: 0 0 0 3px var(--juk-bg), 0 0 0 7px var(--juk-solid); }
+.layout-tv .emby-tabs-slider { padding: 8px; gap: 16px; }
+.layout-tv .skinHeader .sectionTabs { height: 64px; margin: calc((var(--juk-bar) + 64px) / -2) 0 calc((var(--juk-bar) - 64px) / 2) !important; }
+.layout-tv #itemDetailPage { padding-top: 0 !important; }
+.layout-tv :is(.emby-button, .paper-icon-button-light).show-focus:focus { transform: none; outline: 4px solid var(--juk-text); outline-offset: 3px; }
+.layout-tv #itemDetailPage .mainDetailButtons { gap: 16px; }
+.layout-tv #itemDetailPage .mainDetailButtons > .btnPlay:focus { background: var(--juk-accent) !important; color: var(--juk-on) !important; }
+
+/* ══ 23. ACCESSIBILITY ════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .mdl-spinner::before { animation: juk-bars 2.4s ease-in-out infinite !important; }
+    .card .cardOverlayFab-primary { translate: 0 !important; }
+}
+@media (prefers-reduced-transparency: reduce) { :root { --juk-glow: 0.35; } }
+@media (forced-colors: active) { .MuiAppBar-root .MuiStack-root > .MuiButton-textPrimary, .emby-tab-button-active { outline: 2px solid Highlight; } }

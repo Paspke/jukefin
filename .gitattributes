@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.ico binary
+theme/jukefin.css linguist-generated
+theme/jukefin-no-covers.css linguist-generated
+theme/extras/** linguist-generated
